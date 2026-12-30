@@ -75,6 +75,41 @@ class Evidence(unittest.TestCase):
             records.task(self.record)
 
 
+class CheckpointProduction(unittest.TestCase):
+    def setUp(self):
+        self.checkpoint = records.read(EXAMPLE)
+
+    def test_attempt_objects_rejected(self):
+        self.checkpoint["attempts"] = [{"command": "python3 check.py importer.py", "exit_code": 1}]
+        with self.assertRaisesRegex(ValueError, "^invalid attempts$"):
+            records.task(self.checkpoint)
+
+    def test_evidence_requires_planned_check_ids(self):
+        for key in ("grader_stdout", "importer_sha256", "source_locations"):
+            with self.subTest(key=key):
+                self.checkpoint["evidence"] = {key: {}}
+                with self.assertRaisesRegex(ValueError, "^unexpected evidence$"):
+                    records.task(self.checkpoint)
+
+    def test_corrected_record_preserves_observation_and_limitation(self):
+        run = self.checkpoint["evidence"]["restart"]
+        self.checkpoint["attempts"] = [
+            "The uninterrupted import passed. It never exercised the write-before-cursor crash boundary."
+        ]
+        self.checkpoint["findings"] = ["At written:1 two rows were durable with cursor 1. Restart replayed a row."]
+        run["output"] = "reference pass\nwritten failed after replay\n4/7 passed"
+        records.task(self.checkpoint)
+        for field in ("revision", "snapshot", "environment", "command"):
+            with self.subTest(field=field):
+                broken = deepcopy(self.checkpoint)
+                del broken["evidence"]["restart"][field]
+                with self.assertRaisesRegex(ValueError, f"missing or empty {field}"):
+                    records.task(broken)
+        self.assertIn("restart: failed, skipped or unexecuted", list(records.gaps(
+            self.checkpoint, run["revision"], run["snapshot"],
+        )))
+
+
 class Experience(unittest.TestCase):
     def test_unknown_metrics_and_invalid_decisions(self):
         data = records.read(EXPERIENCE)

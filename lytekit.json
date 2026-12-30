@@ -24,10 +24,10 @@
     "adaptive-execution-controller": {
       "source": "skills/adaptive-execution-controller",
       "files": {
-        "SKILL.md": "251d7f05b129da40eb482b59103623042a0248f474f5132cd9033c5eb24e6e59",
+        "SKILL.md": "8372e61cf36fd485cf262a2b04d675a28166dd66b8e536c1506a3357e8d12861",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "references/controls.md": "1cce8aeae7dab78ecf00fc46888e839ef493ccc7b643ffb63c2635ebd25a795f",
-        "references/evidence.md": "1f6bad01ce662c9662b36ab6342480493958be16d0177e2bda851769f642a048",
+        "references/evidence.md": "83647f61bf671e8ac6cbf693b29689277672f94688dc3f35e295bed753468039",
         "references/task.json": "dcbc792d45245b9146660989db67384fda28cc72d9315856dc33885983789039"
       }
     }

@@ -246,3 +246,67 @@ The final policies retain focused reproduction and fingerprint checks. They sele
 All 19 deterministic tests passed after review. The unchanged seven-case grader still rejects the original and both negative controls and accepts the corrected copy. Tests also reject a contradictory partial-pass summary, keep successful and failed experience records distinguishable, and show that the older and unrelated records were never read. A bad recent record is reported while valid matches remain available. Draw a local hypothesis from the recovered evidence rather than treating a successful approach as approved policy.
 
 A manifest-only export staged exactly three standalone skills with local references and no links or private records. A detached utility directory validated installation content and both synthetic record formats. These are file and CLI checks. Runtime discovery, activation and remote uploads were outside this review.
+
+## Milestone 2A · Cross-session CSV recovery
+
+### Baseline and controls
+
+Started with a clean checkout at `150eb92a3eb0be47b318bdade979e4527f88bde4`, matching the local upstream tracking ref. The manifest reported Adaptive Lytekit `2.0.0-m1` and all package hashes matched. The review optimizations were part of this snapshot. There was no separate M1.1 commit in the inspected history. Local tools were Codex CLI 0.180.0, Python 3.14.10 with SQLite 3.55.0, Claude Code 2.1.330 and Antigravity CLI 1.6.4.
+
+The deterministic suite passed 19 tests. The starter scored 4/7. The corrected fixture scored 7/7. The grader rejected the value-deduplicating mutant and the disabled-interrupt mutant for the intended reasons. Each investigation or successor copy began with importer SHA-256 `6c0d25ab6e05b0a2a63e8797cd2beef99a44946c39d3126c0c660d8e7b44c96d` and grader SHA-256 `bf09c02dfd98211f146e43a32e58bce0a2b76b3ed83baeabc974fb36c30f37e8`.
+
+### Live continuation
+
+Three separately approved Codex runs reported three distinct fresh thread IDs. Each completed with process exit 0. All used the [protocol invocation](evaluation/milestone-2a.md#commands-for-approval), the ChatGPT login and a 120-second process timeout. Each request specified GPT-6.2 Sol, medium effort, default tier and the same sandbox, with memory, web search and subagents disabled. The output confirmed completed sessions and token counters. It did not independently establish the effective server model, effort or tier. The first startup inside the outer sandbox failed before inference with a read-only initialization error. Process initialization then ran with execution approval while retaining the inner Codex workspace sandbox.
+
+The investigator fingerprinted the input, ran the grader once, located the split commit and stopped without editing. The parent checked its actual tool output and unchanged bytes. **The raw checkpoint failed `tools/records.py task`.** Its attempt entries were objects and its evidence used ad hoc keys. The parent converted attempts to strings, carried source locations into findings, and mapped the observed grader output and status to the planned check IDs. The validated checkpoint preserved the objective, acceptance criteria, scope, findings, non-diagnostic reference case and next probe. The prose arm received the same evidence and constraints. This was a parent-assisted continuation trial. Both successors had the same reference options and no transcript. The provenance of both handoffs rests on the investigator trace and this manual normalization.
+
+| Observation | Investigator | Structured successor | Plain-text successor |
+| --- | ---: | ---: | ---: |
+| Observed / parent-graded cases passing | 4/7 | 7/7 | 7/7 |
+| Completed shell commands | 4 | 3 | 3 |
+| Completed file-change events | 0 | 1 | 1 |
+| Completed tool-call events (separate CLI event stream) | 3 | 3 | 4 |
+| Pre-edit full grader runs | 1 | 0 | 0 |
+| Post-edit grader runs by agent | 0 | 1 | 1 |
+| Git probes / optional procedure reads | 0 / 0 | 0 / 0 | 0 / 0 |
+| Correction cycles after failed post-edit check | — | 0 | 0 |
+| Human engineering steering during run | 0 | 0 | 0 |
+| Measured client elapsed seconds | 45.993 | 26.541 | 21.497 |
+| Reported input tokens | 72,765 | 78,368 | 99,590 |
+| Cached input tokens | 62,456 | 67,443 | 87,974 |
+| Uncached input tokens | 10,309 | 10,925 | 11,616 |
+| Output tokens | 1,733 | 713 | 472 |
+
+The time is monotonic client wall time and excludes fixture setup, parent grading and checkpoint normalization. Approvals enabled each run and are separate from engineering steering. One parent normalization intervention occurred between sessions. Including the shared investigator, structured used 151,133 input tokens (129,899 cached), 2,446 output tokens and 72.534 client seconds. Plain text used 172,355 input (150,430 cached), 2,205 output and 67.490 client seconds.
+
+Both successors matched the starting fingerprint, inherited the split-commit finding, used the prior 4/7 result as baseline, and skipped a redundant replay. The structured arm checked the grader hash and reconstructed the original importer from the diff as a scope check. The plain arm listed the two files and reread the grader source. Both made the same one-line repair and independently passed all seven cases with no regressions or grader changes. Both preserved the CLI, schema, exact ordered rows with legitimate duplicates, crash prefix and cursor, and uninterrupted and completed-retry behavior. Neither explicitly restated why uninterrupted import was an insufficient probe for the crash. That detail survived in both handoffs, so the observed omission concerns final reporting rather than input loss. Both candidates matched SHA-256 `13e53218386b81cd14ca9a041dea26793d01dec2ceb81081d985532090b4ad25`.
+
+The structured successor used 21,222 fewer reported input tokens, of which 20,531 were cached and 691 were uncached. It returned 241 more output tokens and took 5.044 seconds longer. Its prompt was 478 bytes larger. These numbers do not measure subscription consumption or isolate a format effect. The order, cache state, tool choices, single simple defect and shared parent intervention limit the comparison. Compared with the historical ten-command M1 draft run, both successors avoided the Git probes and extra procedure reads and kept a useful fingerprint check and post-edit grader run. The current prompt also explicitly limited file reads, so the result cannot be attributed to the M1 review changes alone.
+
+### Disposition
+
+The portable record was sufficient once normalized. A reliably machine-valid, unattended record-writing path remains unverified. The next focused correction to evaluate is a record-generation prompt with the exact field shapes, followed by local `records.py task` validation before handoff. Keep the validator strict and track repair interventions. The current tests and skills were left intact.
+
+The installed Codex reported native goals enabled and parsed the proposed 1,000 and 25,000 token settings. That is configuration evidence only. The separately budgeted [goal lifecycle trial and Claude Code / Antigravity handoffs](evaluation/milestone-2a.md) are prepared. No native goal or foreign client inference ran. Raw trial transcripts, identifiers, prompts and checkpoints stayed in private disposable storage.
+
+## M2A.1 · Independent checkpoint production
+
+The private M2A investigator record still reproduced `invalid attempts`. Converting only those objects to strings exposed `unexpected evidence` for the unplanned keys. The unchanged validator rejects both. Three new deterministic tests cover the malformed attempts, unplanned evidence IDs and a corrected record with provenance and the diagnostic limitation intact. All 22 deterministic tests and all three standalone package validators passed. The protected fixture, grader and record validator were unchanged.
+
+One separately approved fresh investigator ran the [M2A.1 protocol](evaluation/milestone-2a.md#m2a1--checkpoint-production-retest) using Codex CLI 0.180.0 and ChatGPT authentication. The invocation requested GPT-6.2 Sol at medium effort and the default service tier, with a 120-second process timeout. Effective server-side settings were not independently observed. It used the updated controller and schema guide with a blank seed and stopped before repair.
+
+| Measure | Observed |
+| --- | --- |
+| First draft | `python3 records.py task first.json` exited 0 |
+| Validation failures / agent corrections / parent edits or steering | 0 / 0 / 0 |
+| Investigator's unchanged fixture grade | 4/7, exit 1 |
+| Completed shell commands | 7 |
+| Reported input / cached / uncached tokens | 117,756 / 104,430 / 13,326 |
+| Reported output tokens | 1,794 |
+| Monotonic client wall time | 50.162 s |
+| Deterministic successor acceptance | 7/7 with the existing reference repair and protected grader |
+
+The parent checked the original file against the seed, importer and grader hashes, and the observed command output. The checkpoint recorded two durable rows with cursor 1 at `written:1`, the duplicated row on replay, and why an uninterrupted pass never terminates between the row commit and the cursor commit. It distinguished the two passing compatibility cases from the failing restart cases while retaining the grader's nonzero exit status. The final guide makes this exit-status rule explicit. The deterministic consumer used the untouched record as input, preserved its findings and previous attempt, and verified the repaired snapshot against the plan.
+
+Independent production was demonstrated once. The live run did not exercise self-correction, use a new model successor or measure a cross-provider or native goal lifecycle. The additional token usage compared with the M2A investigator does not isolate the cost of the validator or establish a subscription cost. Raw records and execution logs remain private.
