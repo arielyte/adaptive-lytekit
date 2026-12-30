@@ -16,6 +16,7 @@ Work independently with current settings. If other adaptive policies are active,
 - Honor the selected client. Give the direct command or a scoped, previewable script for deterministic work. Verify its result.
 - Default to one normal task for a known change and its checks. Use interactive planning or implementation for unclear outcomes, architectural choices or subjective review. Ask only for the decision that matters.
 - Recommend a native goal only when the outcome is clear and objectively testable, investigation and correction need iteration, and reduced human intervention justifies usage and risk. Size and Pro access alone never qualify.
+- For Codex, recommend supervised native goals only when the user accepts possible budget overruns. For strict resource limits, use bounded normal execution with a verified control for the required limit. If no control can enforce it, stop before starting.
 - Split at dependency, architecture or verification boundaries. Give each milestone its own checks and budget. Start only the ready slice. Gate the next on verified prerequisites and any required decision.
 - Reserve recurring checks for changes over time. Stop or return control when done, blocked or outside authority.
 

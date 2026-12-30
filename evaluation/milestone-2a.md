@@ -54,7 +54,7 @@ Measure first-attempt validity from the producer's actual command result. Count 
 
 ## Separate native Codex goal trial
 
-Approval pending. Propose three disposable interactive sessions with ChatGPT authentication and the same supported model as above. The sandbox allows grader scratch writes. Keep fixture hashes fixed. Propose 25,000 native tokens each for success and interruption, and a separate 1,000-token trial for exhaustion. Confirm the actual setting and an empty `/goal` status in each session. The time and token limits govern different things. Stop after 90 seconds per session with the native pause and clear controls, and exit if the client cannot be stopped. Treat an unexpected state as a failed or inconclusive test. Configure only the invocation, never global files.
+Historical proposal. See the [revised M2B procedure](milestone-2b.md) for the actual native interface, budgets and results. Propose three disposable interactive sessions with ChatGPT authentication and the same supported model as above. The sandbox allows grader scratch writes. Keep fixture hashes fixed. Propose 25,000 native tokens each for success and interruption, and a separate 1,000-token trial for exhaustion. Confirm the actual setting and an empty `/goal` status in each session. The time and token limits govern different things. Stop after 90 seconds per session with the native pause and clear controls, and exit if the client cannot be stopped. Treat an unexpected state as a failed or inconclusive test. Configure only the invocation, never global files.
 
 ```bash
 env -u OPENAI_API_KEY -u CODEX_API_KEY codex -C "$GOAL_FIXTURE" \
