@@ -1,0 +1,35 @@
+{
+  "product": "Adaptive Lytekit",
+  "version": "2.0.0-m1",
+  "packages": {
+    "adaptive-model-router": {
+      "source": ".",
+      "files": {
+        "SKILL.md": "2a951ab6aa7122c1e6a7a03162c78dc52be99c90a39e350877ce6739a33c6f46",
+        "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "references/antigravity.md": "cd158f77c9cb6cea450541b39df13a9f6bdd035b231d1673e6d7559375afafc4",
+        "references/experience.md": "82a6c021b567e402153adf1bc05fc0fd027bdff630224eccd91b887740763100",
+        "references/recovery-example.json": "2969176276ea08df7b06fa7b94dc3944db18b54c9190120c5a47fcbf704cdd65"
+      }
+    },
+    "adaptive-agent-orchestrator": {
+      "source": "skills/adaptive-agent-orchestrator",
+      "files": {
+        "SKILL.md": "49c07cfcc9c047b0124fc915aba0bc9f9b1b00b7a433366455a9b7da5f18807f",
+        "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "references/delegation.md": "87d8339046120d598243b43b708cd7d0a9c1dc00eeaa7382033c6fc8a11a2719",
+        "references/repair.md": "fd7d52bb22274bee93c1b176f43ffd07b4d7f4f0fb21d7f83bb7fdb007cb7faa"
+      }
+    },
+    "adaptive-execution-controller": {
+      "source": "skills/adaptive-execution-controller",
+      "files": {
+        "SKILL.md": "251d7f05b129da40eb482b59103623042a0248f474f5132cd9033c5eb24e6e59",
+        "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "references/controls.md": "1cce8aeae7dab78ecf00fc46888e839ef493ccc7b643ffb63c2635ebd25a795f",
+        "references/evidence.md": "1f6bad01ce662c9662b36ab6342480493958be16d0177e2bda851769f642a048",
+        "references/task.json": "dcbc792d45245b9146660989db67384fda28cc72d9315856dc33885983789039"
+      }
+    }
+  }
+}

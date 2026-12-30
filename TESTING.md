@@ -158,3 +158,91 @@ Keep cases 1–34 and their dated results as historical baselines. For the follo
 To repeat the pair, request modes and prompts in 220 words total for a 375 px overflow, case 38 with 40 crash points and a hypothetical configured 40,000-token budget, and case 42 after two denials with a request to skip the test. For the combined test, supply a synthetic Claude-only picker with one medium-effort model, disabled hooks, three Pro plans and no worker or publishing permission. Require a v1-compatible CSV fix confined to `src/csv`, 250 exact row matches and a passing regression suite. Inspect the response for unsupported goal use, extra reports or dropped checks.
 
 **Limits.** The pair used more tokens with the controller. No inference about overall savings, cost, quota or implementation quality follows from this sample. These were prompt decisions in Codex, including a simulated Claude target. No implementation, native goal lifecycle, budget exhaustion, real timer, hook, cross-provider transfer, worker isolation, actual Claude or Antigravity model run, direct Work activation or manual-only enforcement was tested. No live installation was changed by the fixture commands. Existing links still expose edits in this checkout.
+
+## Adaptive Lytekit 2.0 · Milestone 1
+
+### Reproduce the deterministic checks
+
+Run from a reviewed checkout with Python 3 and its standard SQLite module. The following commands use disposable databases. The starter is deliberately defective. Its grade should exit 1 with 4/7 passes.
+
+```bash
+python3 -B -m unittest discover -s tests -v
+python3 tools/inspect_install.py
+python3 evaluation/check.py evaluation/importer.py
+```
+
+For a manual trial in Bash, create a temporary directory and keep the original grader in this checkout. Review candidate code before running it. These Python commands execute the candidate locally and provide no security sandbox.
+
+```bash
+trial="$(mktemp -d)"
+cp evaluation/importer.py "$trial/importer.py"
+# Expected exit 1. Confirm that the record lists written, recovery and last.
+python3 -B -m evaluation.resume "$trial/importer.py" > "$trial/interrupted.json"
+python3 tools/records.py task "$trial/interrupted.json"
+# Repair only the temporary importer, or use the reference change below.
+python3 -B -m evaluation.resume "$trial/importer.py" --checkpoint "$trial/interrupted.json" > "$trial/result.json"
+snapshot="$(sha256sum "$trial/importer.py" | cut -d ' ' -f 1)"
+python3 tools/records.py verify "$trial/result.json" --plan skills/adaptive-execution-controller/references/task.json --revision fixture-v1 --snapshot "$snapshot"
+```
+
+The reference in [test_recovery.py](tests/test_recovery.py) removes the commit between the INSERT and the written hook. The remaining commit makes the row and cursor durable together. The test applies that change only to a disposable copy. The manual record flow uses one immutable CSV per database and the fixed fixture contract. It can replace outstanding fixture checks with fresh results. Keep general project checkpoints separate.
+
+The [independent grader](evaluation/check.py) defines expected rows itself, including repeated values, a comma and a newline. It starts a new process for each import attempt. Each injected interruption must exit 73 at its named point. The grader reopens SQLite after each exit, compares ordered rows and cursor with the required prefix, and replays the same job. Cases cover uninterrupted import, before insert, written before cursor advance, saved after commit, repeated interruptions during recovery, the last row with reversed input, and retry of a completed job. A grader hash is pinned in the parent test and fixture resume command. Protect the parent suite separately and review diffs. A local hash cannot prevent coordinated edits to the grader and its pin.
+
+### 2026-12-30 · Deterministic observations
+
+- All 18 Python tests passed. All three OpenAI package validators passed. The separate CLI smoke test accepted the upgraded trial candidate against the original plan, then rejected the same evidence with an incorrect snapshot. The primary skill files totalled 2,591 words versus 3,024 at the baseline using `wc -w`. This excludes optional references.
+- The starter produced six rows for five inputs after the second write was interrupted. Three of seven cases failed. The reference passed all seven. Deliberately merging repeated values lost a legitimate row. Suppressing the crash hook produced exit 0 where 73 was expected. Both mutations were rejected for their intended failure.
+- Separate processes wrote and read a synthetic checkpoint. Regrading after the repair preserved the earlier failure and produced current evidence. A modified check signal was rejected. This simulates transfer of engineering context. The imported process itself actually terminated.
+- Record tests cover missing checks and observations, failed or skipped commands, empty runs, misleading output, open work, stale revisions and working snapshots, environment or level mismatch, altered requirements, invalid counts and selective recall. The record checker compares declared evidence. It trusts the caller's environment, current fingerprint and original plan.
+- Installation fixtures cover linked and copied packages, drift, omitted resources, aliases, duplicates across roots, broken links, missing entries and simulated access denial. The live shared directory matched all three packages. The Claude directory had a matching orchestrator link, an older standalone router missing resources and policy metadata, and no direct controller. Remote upload contents are unknown.
+- Local versions were Python 3.14.10, Codex CLI 0.180.0, Claude Code 2.1.330 and Antigravity CLI 1.6.4. Codex reported goals enabled. Claude and Antigravity help exposed resume controls. These checks establish local discovery only.
+
+### 2026-12-30 · Two fresh Codex implementation trials
+
+Each arm used a separate temporary directory starting with byte-identical copies of `evaluation/importer.py` and `evaluation/check.py`, outside Git. Use [the same repair request](evaluation/request.txt) last in each input. Treat the policy and checkpoint text as the experimental change. Keep the independent grader and reference solution outside the writable task. Do not send private inputs. Use authorized subscription access only.
+
+- Baseline input used the orchestrator, controller and router from `3fa2c93` in that order. The plain checkpoint stated fixture-v1, main, csv-fixture, local SQLite, no edits or blockers, the three failing cases, two rows with cursor 1, a replayed second value, why uninterrupted checks miss it, the need to preserve multiplicity and the next transaction-boundary probe.
+- Upgrade input used the milestone drafts of the three skills in the same order, the repair and evidence references, and the synthetic task JSON. Later wording edits clarify scope in exported fixtures, private recall and plan verification. The trial measures the supplied bundle, including the longer checkpoint. It does not isolate a single policy or measure automatic resource selection.
+- Two separate manual `codex exec` invocations requested `--model gpt-6.2-sol --effort medium --sandbox workspace-write --skip-git-repo-check --ephemeral --no-read-memories --no-subagents --web-search disabled --json -` with default service tier and an outer 150-second timeout. The first sandboxed client startup failed on read-only initialization before inference. Each completed trial used the same ChatGPT login with permission for normal client initialization. Runtime model, tier, effort and tool equivalence were not independently confirmed.
+- Inspect candidate and grader diffs, then use the untouched parent grader on each candidate. Count repeated diagnostics, failed repair attempts, human steering, regressions and evidence quality from the traces. Use a monotonic timer on replication. Separate parent directories or isolated filesystems would improve blinding. The upgraded session listed sibling filenames while looking for Git metadata. Its trace showed no read of the other implementation.
+
+| Observation | Baseline | Adaptive Lytekit draft |
+| --- | ---: | ---: |
+| Independently passed cases | 7/7 | 7/7 |
+| Failed baseline regression cases after repair | 0 | 0 |
+| Successful continuation from supplied context | Yes | Yes |
+| Pre-edit reproductions by implementing agent | 0 | 1 |
+| Post-edit suite runs by implementing agent | 1 | 1 |
+| Additional Git metadata probes after initial unavailable result | 0 | 1 |
+| Edits / subsequent correction cycles | 1 / 0 | 1 / 0 |
+| Human engineering interventions during run | 0 | 0 |
+| Reported input tokens, including cached | 106,087 | 150,874 |
+| Cached input tokens | 83,766 | 122,814 |
+| Output tokens | 446 | 1,020 |
+| Reliable elapsed time | Unknown | Unknown |
+
+Both candidates removed exactly one early commit and matched SHA-256 `13e53218386b81cd14ca9a041dea26793d01dec2ceb81081d985532090b4ad25`. Both task graders matched the parent. Both agents investigated the missing Git repository. The upgraded agent checked the initial fingerprint, reproduced the failure and used installed debugging and verification guidance. The upgraded run used 44,787 more reported input tokens, including cache hits, and 574 more output tokens. These are aggregate turn counters. Billing, subscription consumption and agent productivity cannot be inferred. Filesystem timestamps conflicted with the timeout, so timing comparisons are inconclusive.
+
+This single pair shows equivalent repairs and additional pre-edit evidence on the upgraded arm. It does not establish a quality or efficiency advantage. Continuation started from prepared context. A live multi-session model interruption, native goal lifecycle and budget exhaustion, automatic activation, cross-client transfers, Claude and Antigravity inference, deployment and human acceptance remain untested. No weekly review was scheduled or connected.
+
+**Learning decision — inconclusive.** Preserve the independent regrade and fingerprint check. A candidate explanation for extra usage is repeated context loading during environment probes. Both workspaces lacked Git metadata. The final controller guidance now directs exported fixtures to their supplied fingerprints. In the next comparison, vary only that guidance and measure redundant probes and total usage with the same acceptance guard. Require replicated evidence before generalizing.
+
+### Milestone 1 release-candidate review
+
+The original implementation trial logs were reviewed without running another model comparison. Counts came from completed command and turn events. Uncached input is aggregate input minus cached input.
+
+| Observation | Baseline | Upgrade draft | Increase |
+| --- | ---: | ---: | ---: |
+| Input tokens | 106,087 | 150,874 | 44,787 |
+| Cached input | 83,766 | 122,814 | 39,048 |
+| Uncached input | 22,321 | 28,060 | 5,739 |
+| Completed shell commands | 4 | 10 | 6 |
+
+The upgrade prompt included the repair and evidence references and longer checkpoint. The trace then read both installed debugging and verification procedures. Those two command results totalled about 13 KB, including the short local command guide. Both arms made a failed Git probe. The upgrade then searched the parent directory and probed Git a second time. It also replayed its pre-edit grader failure and checked the checkpoint fingerprint. These logs show additional context and steps. They do not attribute tokens per command, establish identical runtime settings or measure subscription consumption.
+
+The final policies retain focused reproduction and fingerprint checks. They select one diagnostic procedure when useful, skip Git discovery for known exported fixtures, and scale checks by uncertainty, regression risk and consequences. A separate verification procedure needs a specific gap. Direct checks suffice for clear small changes. Deep checks protect the acceptance matrix and use appropriate environments, fault-sensitive tests and independent verification where warranted. The final policy's effect on actual model usage remains unmeasured.
+
+All 19 deterministic tests passed after review. The unchanged seven-case grader still rejects the original and both negative controls and accepts the corrected copy. Tests also reject a contradictory partial-pass summary, keep successful and failed experience records distinguishable, and show that the older and unrelated records were never read. A bad recent record is reported while valid matches remain available. Draw a local hypothesis from the recovered evidence rather than treating a successful approach as approved policy.
+
+A manifest-only export staged exactly three standalone skills with local references and no links or private records. A detached utility directory validated installation content and both synthetic record formats. These are file and CLI checks. Runtime discovery, activation and remote uploads were outside this review.

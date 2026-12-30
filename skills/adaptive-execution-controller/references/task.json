@@ -1,0 +1,63 @@
+{
+  "format": "lytekit.task/1",
+  "objective": "Recover CSV imports after termination without losing or replaying rows.",
+  "repository": "csv-fixture",
+  "branch": "main",
+  "revision": "fixture-v1",
+  "snapshot": "6c0d25ab6e05b0a2a63e8797cd2beef99a44946c39d3126c0c660d8e7b44c96d",
+  "constraints": [
+    "One immutable CSV per SQLite database. Preserve the CLI, interrupt hooks, schema and valid repeated values."
+  ],
+  "criteria": {
+    "C1": "Persist exactly the committed prefix at each crash and all original rows after restart.",
+    "C2": "Preserve uninterrupted behavior and completed-job retries."
+  },
+  "checks": {
+    "restart": {
+      "criterion": "C1",
+      "level": "integration",
+      "environment": "local-sqlite",
+      "signal": "recovery pass"
+    },
+    "compatibility": {
+      "criterion": "C2",
+      "level": "integration",
+      "environment": "local-sqlite",
+      "signal": "completed pass"
+    }
+  },
+  "state": "Interrupted after reproducing the failure, before edits.",
+  "decisions": [
+    "Compare ordered rows with multiplicity because input values can repeat."
+  ],
+  "findings": [
+    "written:1 leaves two rows but next_row is 1. Restart inserts the second value again."
+  ],
+  "attempts": [
+    "Uninterrupted run passes. It misses the failure between durable writes."
+  ],
+  "modified_paths": [],
+  "outstanding": [
+    "Repair importer.py and run all seven checks."
+  ],
+  "approvals": [
+    "Only importer.py may change. Local synthetic data only."
+  ],
+  "blockers": [],
+  "next_action": "Inspect transaction boundaries around the written interrupt.",
+  "evidence": {
+    "restart": {
+      "level": "integration",
+      "environment": "local-sqlite",
+      "revision": "fixture-v1",
+      "snapshot": "6c0d25ab6e05b0a2a63e8797cd2beef99a44946c39d3126c0c660d8e7b44c96d",
+      "command": "python3 check.py importer.py",
+      "exit_code": 1,
+      "status": "fail",
+      "executed": 7,
+      "failed": 3,
+      "skipped": 0,
+      "output": "4/7 passed. written, recovery and last failed."
+    }
+  }
+}

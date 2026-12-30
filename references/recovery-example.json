@@ -1,0 +1,38 @@
+{
+  "format": "lytekit.experience/1",
+  "category": "recovery",
+  "complexity": "one local worker",
+  "client": "synthetic",
+  "model": null,
+  "effort": null,
+  "strategy": "single owner with external grader",
+  "toolkit": "2.0.0-m1",
+  "outcome": "interrupted",
+  "evidence": [
+    "Fixture v1 starter passed 4/7 integration cases in local SQLite."
+  ],
+  "worked": [
+    "Reopening the database after each crash reveals the persisted prefix."
+  ],
+  "went_wrong": [
+    "An uninterrupted run masked the duplicate."
+  ],
+  "failed_approaches": [
+    "Checking only the final cursor."
+  ],
+  "discoveries": [
+    "A completed cursor can coexist with extra rows."
+  ],
+  "interventions": null,
+  "correction_cycles": null,
+  "rework": "unmeasured",
+  "elapsed_seconds": null,
+  "usage": null,
+  "uncertainty": [
+    "Single writer only. Concurrent imports untested."
+  ],
+  "hypothesis": "Checking the committed prefix will distinguish cursor drift from parsing errors.",
+  "experiment": "Compare detection on a write-before-progress fault and a known good importer.",
+  "evaluation": "Awaiting paired results",
+  "decision": "inconclusive"
+}

@@ -5,6 +5,8 @@ description: Organize substantial software development for a Control Room handof
 
 # Adaptive Agent Orchestrator
 
+Adaptive Lytekit · 2.0.0-m1
+
 ## Activation
 
 Use this policy for substantial Control Room handoffs to Codex CLI, Claude Code or Google Antigravity CLI (`agy`), or when the user explicitly invokes it in one of those CLIs. In a coding CLI, stop here unless the user explicitly requested this skill. Ordinary ChatGPT conversations and direct ChatGPT Work are outside scope, including Work implementation, file edits, GitHub operations and asset uploads. A Control Room in Work may prepare an external CLI handoff. Workers follow their assigned scope without reapplying this policy.
@@ -27,13 +29,11 @@ The parent owns the objective, continuation, stopping and final verification. Gi
 
 Use a supported baseline, simplify, or report the limitation if a worker setting is unavailable. Continue independent permitted work only within the active stopping conditions. Surface blocked checks to the parent.
 
-## Delegate within scope
+## Choose a method and own verification
 
-Use native delegation only with user authorization and within session restrictions. Keep sandbox, approvals, permissions and usage limits in force. Keep delegation flat by default. Use non-overlapping write ownership or isolated worktrees for concurrent implementation. Assign shared files a single owner, serialize their edits, or plan explicit worktree reconciliation.
+For a localized defect, reproduce it and use the project's focused check. For uncertain or recurring regressions, choose one diagnostic procedure, such as the [repair playbook](references/repair.md) or an applicable installed skill. Use a separate verification procedure only when it fills a gap. For consequential work, the parent protects the acceptance checks and decides whether an independent check is warranted.
 
-- **Codex and Claude Code.** Verify native worker model and effort overrides, inherited settings, permissions and worktree behavior in the running session. Confirm each worker receives the intended base and prerequisites, especially if the client's default worktree starts from a different revision. Avoid experimental teams, nested agents and extra services by default.
-- **Antigravity.** Check `/agents` and the available native tools or definitions. Google documents `inherit`, `flash` and `pro` model tiers for custom subagents. Confirm the effective model if it matters. Verify explicit overrides against the actual schema before using them, and avoid assigning a primary model ID or arbitrary effort to a worker. Workers start with fresh conversation context. Check workspace options (`inherit`, isolated Git worktree `branch`, or shared storage `share`), correct base, write scopes, terminal sandbox, MCP access and permission prompts. Parent restrictions still apply. Use scoped read-only review where possible. [Custom subagents](https://antigravity.google/docs/subagents/?tab=cli) · [Permissions](https://antigravity.google/docs/permissions/?tab=cli)
-- **Antigravity agent patterns.** Native Orchestrator uses two roles in the same conversation. Use a separate worker only for a task that independently warrants delegation or review. Keep Swarm, Boost, Teamwork and agent-spawning workflows off unless the user explicitly authorizes the specific mode and the expected benefit justifies its usage and coordination. [Agent patterns](https://antigravity.google/docs/learn/choosing-an-agent-pattern/)
+For authorized delegation, preserve permissions, use disjoint ownership or isolated worktrees and verify the base and dependencies. Read [client-specific delegation details](references/delegation.md) only for the selected pattern.
 
 ## Hand off and verify
 
@@ -43,4 +43,4 @@ Let the user launch external clients and carry approved context between them unl
 
 Use current or supported default settings when working alone. Choose structure first. If active, Adaptive Execution Controller sets the mode and stops. If Adaptive Model Router is active, pass the roles, workload, mode, tools and verification needs. Share context and discovery once, reconcile once if autonomy, access or usage changes the plan, and never invoke skills recursively.
 
-Return one concise handoff with client, model, reasoning and supported speed or mode, justified worker settings, dependencies, a normal or goal prompt, acceptance checks, stops and approval boundaries. Label consequential uncertainty. For simple work, skip the orchestration report.
+Return one concise handoff with client, model, reasoning and supported speed or mode, justified worker settings, dependencies, a normal or goal prompt, acceptance checks, stops and approval boundaries. Label consequential uncertainty. For simple work, skip the orchestration report. After a consequential outcome or interruption, offer the router a short evidence summary for private recall if active.

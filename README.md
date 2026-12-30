@@ -1,12 +1,14 @@
-# Adaptive Toolkit
+# Adaptive Lytekit 2.0 · Milestone 1
 
-Three independent [Agent Skills](https://agentskills.io/specification) help you prepare a coding task for Codex CLI, Claude Code or Google Antigravity CLI (`agy`). Use one when you only need one decision. They require no runtime, plugin, API key or background service.
+Adaptive Lytekit helps a coding agent choose a method, continue interrupted work and show which requirements it verified. It runs as three independent [Agent Skills](https://agentskills.io/specification) for Codex CLI, Claude Code and Google Antigravity CLI (`agy`). The original skill names and root router layout still work. The optional local tools and evaluation use Python 3 standard library only. No server or database setup is needed.
+
+**Try it locally.** From this checkout run `python3 -B -m unittest discover -s tests -v`. A disposable CSV importer crashes after writing a row. A second process reads its checkpoint, tests a repaired copy and verifies the actual stored rows. The tests also check that a faulty repair which discards valid duplicate values fails. See [how to reproduce the experiment](TESTING.md#adaptive-lytekit-20--milestone-1).
 
 | Skill | Question it answers |
 | --- | --- |
-| [Adaptive Agent Orchestrator](skills/adaptive-agent-orchestrator/SKILL.md) | Who should do the work? Usually one owner. Split work only when it improves quality or saves meaningful time. |
-| [Adaptive Execution Controller](skills/adaptive-execution-controller/SKILL.md) | How far should the agent go on its own? Choose a mode, define success and say when to stop. |
-| [Adaptive Model Router](SKILL.md) | Which client, model, reasoning effort and supported speed fit the remaining work and checks? |
+| [Adaptive Agent Orchestrator](skills/adaptive-agent-orchestrator/SKILL.md) | Who owns the change, which debugging method fits and who protects the acceptance checks? |
+| [Adaptive Execution Controller](skills/adaptive-execution-controller/SKILL.md) | How far should the agent go, what evidence counts and what does a fresh session need? |
+| [Adaptive Model Router](SKILL.md) | Which available client, model, effort and speed suit the work, considering comparable past outcomes? |
 
 ## From Control Room to CLI
 
@@ -17,15 +19,39 @@ flowchart TD
     A{"What did the user request?"} -->|Chat or direct Work| B["Stay outside the toolkit"]
     A -->|Mechanical operation| C["Give the command and check"]
     A -->|Substantial handoff or explicit CLI use| D["Agree on outcome and acceptance checks"]
-    D --> E["Orchestrator chooses owners and dependencies"]
-    E --> F["Controller chooses mode, budget and stops"]
-    F --> G["Router checks client, model and reasoning"]
+    D --> E["Orchestrator selects owner and method"]
+    E --> F["Controller defines checks, mode and stops"]
+    F --> G["Router checks access, relevant experience and model fit"]
     G --> H["Reconcile once if access or limits change the plan"]
     H --> I["One handoff with prompt and verification"]
-    I --> J["Parent verifies the combined result or reports a blocker"]
+    I --> J["Parent checks evidence against the tested revision"]
+    J -->|Interrupted| K["Private checkpoint for the next session"]
+    J -->|Verified| L["Report results and preserve useful lessons"]
 ```
 
 These are decisions one agent can make in one pass. Skip missing skills, share context and check availability once. Name a client to keep the work there, or leave it open to compare all three. You choose settings and start the work. A handoff includes the primary configuration, any justified workers, one prompt, acceptance checks, stop rules and approval boundaries.
+
+### From a failure to a verified repair
+
+1. For an uncertain or recurring regression, the orchestrator may open the [repair playbook](skills/adaptive-agent-orchestrator/references/repair.md). Reproduce the problem through the normal entry point. Use one available debugging method and the project's own tools. Keep the grader independent of implementation edits. For routine work, skip the playbook.
+2. Match verification to risk. Use the nearest meaningful check for a clear small change, focused and affected regression checks for behavior changes, and a protected acceptance matrix with environment-specific evidence for consequential work. For consequential claims, demonstrate that the check rejects the original failure or a deliberately faulty copy for the right reason. A build, a browser check and a human decision answer different questions. The [evidence guide](skills/adaptive-execution-controller/references/evidence.md) covers all eight levels.
+3. For a handoff, save a private [task record](skills/adaptive-execution-controller/references/task.json) outside Git. Capture decisions, failed probes, changed paths, checks, blockers and the next action. Keep durable rules in the project's instructions. On resume, verify those instructions and the current snapshot, including uncommitted changes. Rerun affected checks after edits. A native session resume can supplement the record.
+4. When prior experience could change a decision, use [selective recall](references/experience.md). Filter by task category, read the closest recent match and verify that tools, versions and constraints still apply. Capture successes, failures and measured effort with the [experience example](references/recovery-example.json). Use null for unknown metrics. Review a hypothesis with a comparison before proposing a versioned policy change.
+
+Keep real records and trial logs private. Exclude transcripts, credentials, account details and personal paths. Share only with explicit approval. Skip record keeping for trivial work. The [LyteBot weekly brief and report template](docs/lytebot-weekly.md) can review approved evidence and changes since the last review. It permits one proposed experiment or no change. It is a standalone document with no schedule or connection.
+
+### Optional local checks
+
+Run from the repository root. The first two commands validate synthetic examples. In the remaining examples replace uppercase placeholders with private files and independently observed values.
+
+```bash
+python3 tools/records.py task skills/adaptive-execution-controller/references/task.json
+python3 tools/records.py experience references/recovery-example.json
+python3 tools/records.py verify RESULT.json --plan ORIGINAL.json --revision REVISION --snapshot SNAPSHOT
+python3 tools/records.py recall PRIVATE_DIRECTORY recovery
+```
+
+A valid checkpoint can include failures. Verification requires all planned evidence to be present, executed, successful and current. Supply the original plan to detect changes to the approved matrix. The helper checks structure, counts, signals and provenance. Review the raw evidence separately. The helper cannot tell whether an agent invented output or selected a weak check. Recall reads up to three recent matching records named `category-YYYYMMDD-short-id.json`.
 
 ### Choose the mode
 
@@ -74,7 +100,24 @@ The parent owns continuation and final verification. Give authorized workers a b
 
 ## Install or update
 
-The root router layout is unchanged. Each package has a `SKILL.md` and an adjacent `agents/openai.yaml`. For a Control Room import, package each separately under its skill name. Include only those two files for the root router. Follow the host's import instructions. Older archives need a fresh import.
+The distribution is **2.0.0-m1**. [lytekit.json](lytekit.json) lists each package's source directory and SHA-256 for every required file. Use a trusted checkout of the intended revision. With no arguments the inspector verifies source files against the manifest. With directories supplied it compares direct entries to the reviewed manifest without reading the source packages. For example, check the shared and Claude locations separately.
+
+```bash
+python3 tools/inspect_install.py
+python3 tools/inspect_install.py "$HOME/.agents/skills"
+python3 tools/inspect_install.py "$HOME/.claude/skills"
+```
+
+Exit 0 means the requested content matched, 1 flags installation findings and 2 indicates a source mismatch or invalid arguments. Pass multiple roots together only for overlapping discovery locations in one client. A missing direct entry can still be discovered through the root checkout. The inspector checks standard names and simple frontmatter aliases. It reports directory links separately from ordinary directories, which could be copies or checkouts. An intentional local customization also appears as drift. Inaccessible locations are unknown. Extra files, client precedence, recursive discovery, effective activation and remotely uploaded ChatGPT packages are outside this check.
+
+Stage standalone copies or Control Room uploads in a new directory outside the checkout and client skill roots.
+
+```bash
+python3 tools/inspect_install.py --stage /tmp/lytekit-release
+python3 tools/inspect_install.py /tmp/lytekit-release
+```
+
+Staging copies only the files listed in the manifest. Package or upload each named subdirectory separately. Keep private records outside Git and outside the manifest. Each exported skill has its own references, including synthetic examples where applicable. For standalone utilities, copy `lytekit.json` and the two Python tools while preserving the `tools/` directory. Installation inspection with a target directory and all record commands then work without the source checkout.
 
 ### Personal links on Linux
 
@@ -106,18 +149,11 @@ link_adaptive_skills "$HOME/.agents/skills" "${skills[@]}"
 link_adaptive_skills "$HOME/.claude/skills" "${skills[@]}"
 ```
 
-**Existing Codex users may already have the controller.** In a disposable home, Codex 0.180.0 discovered both nested packages through the root checkout link alone. Adding sibling links to the same targets still produced one entry each. Check each client's list separately. [Antigravity scans one level deep](https://antigravity.google/docs/customization-discovery/), so give it direct links for missing names. To expose only the router in Codex, use a separate named folder containing the root `SKILL.md` and `agents/openai.yaml` instead of linking the whole checkout.
+**Existing Codex users may already have the controller.** In a disposable home, Codex 0.180.0 discovered both nested packages through the root checkout link alone. Adding sibling links to the same targets still produced one entry each. Check each client's list separately. [Antigravity scans one level deep](https://antigravity.google/docs/customization-discovery/), so give it direct links for missing names. To expose only the router in Codex, use a separate named folder containing every router file in the manifest instead of linking the whole checkout.
 
 To add only the controller, replace `"${skills[@]}"` with `adaptive-execution-controller` in the desired call. Keep the checkout in place. Links follow local edits immediately. For an existing Git checkout at `~/.agents/skills/adaptive-model-router`, keep it there and link missing siblings from that checkout. After publication and review, a clean checkout with the intended upstream can update with `git pull --ff-only`. Reload the clients after updates.
 
-If links do not work, copy each `SKILL.md` to its own named skill directory and include `agents/openai.yaml` for Codex. To refresh an existing **regular Claude copy** after review, use the following example only if neither the directory nor file is a symlink. Merge any local edits or manual-only frontmatter separately.
-
-```bash
-copy="$HOME/.claude/skills/adaptive-model-router/SKILL.md"
-diff -u "$copy" SKILL.md
-# Only after reviewing that diff, for an uncustomized standalone copy
-cp -i --backup=numbered SKILL.md "$copy"
-```
+For existing copies, compare all files with the intended package. For example, `diff -ru "$HOME/.claude/skills/adaptive-model-router/references" references` checks the router resources. Preserve customizations and backups outside discovery roots. After review refresh the complete package, inspect again and reload the client. Updating only `SKILL.md` leaves older copies incomplete.
 
 ### Explicit invocation and discovery
 
@@ -153,4 +189,8 @@ Antigravity can [discover skills automatically](https://antigravity.google/docs/
 }
 ```
 
-See [TESTING.md](TESTING.md) for the validation history, measured prompt comparison and limits of the evidence.
+## Evidence and roadmap
+
+Both December 30 Codex implementations passed the same seven local recovery cases. The upgraded trial checked the starting failure and fingerprint and consumed more tokens. One pair leaves productivity, broader reliability and cross-client gains uncertain. See [validation history](TESTING.md) and [architecture decision](docs/decision-001.md).
+
+Next, repeat interruption and handoff trials across clients on a harder, less predictable regression. Measure total verified effort and the cost of loading references. Use recurring failure evidence to select the next method for UI quality, integration, migration or infrastructure. Keep policy changes under review.

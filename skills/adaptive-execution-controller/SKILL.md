@@ -5,13 +5,15 @@ description: Choose execution mode, verification and stopping conditions for sub
 
 # Adaptive Execution Controller
 
+Adaptive Lytekit · 2.0.0-m1
+
 Use only for a substantial Control Room handoff to a supported coding CLI or when the user explicitly invokes this skill in that CLI. Skip ordinary chat and direct ChatGPT Work, including implementation, edits, GitHub operations and uploads. The user controls Work's settings and execution. Discovery alone is not consent.
 
 Work independently with current settings. If other adaptive policies are active, use the orchestrator's structure, pass mode, expected duration, checks and limits to the router, and share one context and discovery pass. Reconcile once if access, usage or autonomy changes the choice. Return one handoff. Never invoke skills recursively. A recommendation does not authorize starting a goal, changing permissions or enabling persistence.
 
 ## Choose the simplest sufficient mode
 
-- Give the direct command or a scoped, previewable script for deterministic work. Verify its result.
+- Honor the selected client. Give the direct command or a scoped, previewable script for deterministic work. Verify its result.
 - Default to one normal task for a known change and its checks. Use interactive planning or implementation for unclear outcomes, architectural choices or subjective review. Ask only for the decision that matters.
 - Recommend a native goal only when the outcome is clear and objectively testable, investigation and correction need iteration, and reduced human intervention justifies usage and risk. Size and Pro access alone never qualify.
 - Split at dependency, architecture or verification boundaries. Give each milestone its own checks and budget. Start only the ready slice. Gate the next on verified prerequisites and any required decision.
@@ -31,12 +33,14 @@ Give one pasteable prompt with the following details, scaled to the task. Includ
 
 A prompt clause is advisory. Distinguish native token, time and turn controls by unit and scope. Never infer exact cost, remaining quota or a hard cutoff. If the client can keep retrying, include its actual stop action for the user. Verify inactive state before claiming it stopped. Never mark blocked work successful to break a loop.
 
-## CLI differences
+## Verification and continuation
 
-- **Codex CLI** — Use `/goal <objective>` (up to 4,000 characters). Reference a reviewed repository file for a larger test matrix. Inspect with `/goal`. Use `/goal pause`, `/goal edit`, `/goal resume` or `/goal clear` in the same thread. Clearing does not undo edits. Where supported, `goals.max_goal_token_budget` sets a positive default and maximum for new goals. Omission leaves no configured cap. Check before starting. Desktop Persistent mode has different controls. [CLI goals](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex) · [Configuration](https://learn.chatgpt.com/docs/config-file/config-reference)
-- **Claude Code** — `/goal <condition>` (up to 4,000 characters) starts or replaces one session goal. Check trust and hook availability. A separate evaluator uses transcript evidence after turns, so surface test output. It can continue, clear on success, impossibility or certain errors, or end on a stated limit. Time or turn clauses rely on evaluation. Retries and idle check-ins may continue. Inspect with `/goal`, remove with `/goal clear`. Resuming a session can restore an active goal with reset counters. Do not assume a manual pause command. [Goals](https://code.claude.com/docs/en/goal) · [Hooks](https://code.claude.com/docs/en/hooks)
-- **Antigravity CLI** — `/goal <objective>` intercepts early stops until the agent verifies completion or the user cancels. A new goal cancels the previous one. Send “Stop the current goal” as a follow-up. No documented iteration cap, text maximum or dedicated pause/resume controls. Avoid unattended goals where a blocker or strict cutoff would need intervention. [Goals](https://antigravity.google/docs/commands/goal/)
+Choose depth based on uncertainty, regression risk and the consequences of a missed defect. A small change can need deep checks.
 
-## Recurring work
+- **Lightweight** for clear, low-risk changes. Inspect the diff and run the closest meaningful check. Report the observed result. Skip records and extra procedures.
+- **Standard** for behavioral changes with bounded impact. Reproduce a reported failure, run the focused check and affected regression tests, and map results to acceptance criteria.
+- **Deep** for consequential or uncertain changes. Protect the acceptance matrix, use the required runtime or environment, and test critical checks against a known fault when feasible. Use independent verification if an ambiguous oracle or costly silent failure warrants it.
 
-Require explicit authorization, genuine need, frequency and time zone, target, permitted actions, expiry or cancellation trigger, and a way to verify cancellation. Prefer one check when sufficient. For a fixed Claude [`/loop 10m <check>`](https://code.claude.com/docs/en/scheduled-tasks), ask Claude to cancel the job and list tasks. For Antigravity [`/schedule <when> <check>`](https://antigravity.google/docs/commands/schedule/), inspect and cancel in `/tasks`. Verify any other scheduler independently. Never install hooks, schedule work, launch background jobs or enable persistent features without authorization.
+Run each useful check once on the relevant snapshot. Rerun affected evidence after edits. At a meaningful interruption or transfer, preserve decisions, failed probes and the next action using the [evidence guide](references/evidence.md) and [task example](references/task.json). Keep records outside Git. Verify current instructions, scope and state on resume. For a known exported fixture, check the supplied fingerprint in its directory and skip Git discovery.
+
+The parent owns the bounded goal and final checks. Keep workers finite. Consult [client controls and recurring work](references/controls.md) only for native goals or monitoring. Require explicit authorization, frequency, scope, expiry or cancellation, and permitted actions before scheduling.
