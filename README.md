@@ -29,18 +29,30 @@ flowchart TD
     J -->|Verified| L["Report results and preserve useful lessons"]
 ```
 
-These are decisions one agent can make in one pass. Skip missing skills, share context and check availability once. Name a client to keep the work there, or leave it open to compare all three. You choose settings and start the work. A handoff includes the primary configuration, any justified workers, one prompt, acceptance checks, stop rules and approval boundaries.
+In a coding CLI, reuse the approved plan, configuration and checks. Read the task restrictions before discovery and skip Git on exports. Reopen decisions only when material constraints change. Skip missing skills, share context and check availability once. Name a client to keep the work there, or leave it open to compare all three. You choose settings and start the work. A handoff includes the primary configuration, any justified workers, one prompt, acceptance checks, stop rules and approval boundaries.
+
+### Lytekit Progress View
+
+For substantial Control Room handoffs and explicitly activated CLI work, the primary agent shares one short workflow. The orchestrator contributes ownership and strategy, the controller tracks stages and verification, and the router supplies the selected configuration. Planning-only handoffs label all stages as planned.
+
+Use an existing plan display or structured Markdown in graphical ChatGPT or Codex Desktop when supported. Use plain text for Codex CLI, Claude Code and Antigravity CLI or as a fallback. If intermediate messages are unavailable, give a plan where possible and summarize actual results at the end.
+
+Skip the workflow for trivial or deterministic work. Honor quiet requests and use the host's existing progress display when it already covers the work. Keep updates to meaningful transitions, findings, blockers and verified results. Claim completion only with evidence. This convention uses ordinary messages and requires no extra calls, polling or rendering.
 
 ### From a failure to a verified repair
 
 1. For an uncertain or recurring regression, the orchestrator may open the [repair playbook](skills/adaptive-agent-orchestrator/references/repair.md). Reproduce the problem through the normal entry point. Use one available debugging method and the project's own tools. Keep the grader independent of implementation edits. For routine work, skip the playbook.
 2. Match verification to risk. Use the nearest meaningful check for a clear small change, focused and affected regression checks for behavior changes, and a protected acceptance matrix with environment-specific evidence for consequential work. For consequential claims, demonstrate that the check rejects the original failure or a deliberately faulty copy for the right reason. A build, a browser check and a human decision answer different questions. The [evidence guide](skills/adaptive-execution-controller/references/evidence.md) covers all eight levels.
-3. For a handoff, save a private [task record](skills/adaptive-execution-controller/references/task.json) outside Git. Capture decisions, failed probes, changed paths, checks, blockers and the next action. Keep durable rules in the project's instructions. On resume, verify those instructions and the current snapshot, including uncommitted changes. Rerun affected checks after edits. A native session resume can supplement the record.
+3. For unfinished work that needs another session, save a private [task record](skills/adaptive-execution-controller/references/task.json) outside Git. Capture decisions, failed probes, changed paths, checks, blockers and the next action. Keep durable rules in the project's instructions. On resume, verify those instructions and the current snapshot, including uncommitted changes. Rerun affected checks after edits. A native session resume can supplement the record.
 4. When prior experience could change a decision, use [selective recall](references/experience.md). Filter by task category, read the closest recent match and verify that tools, versions and constraints still apply. Capture successes, failures and measured effort with the [experience example](references/recovery-example.json). Use null for unknown metrics. Review a hypothesis with a comparison before proposing a versioned policy change.
+
+For completed work, report results and limits directly, even if independent grading is pending. Separate observations from source findings and hypotheses. If a command was denied, attribute any later confirmation to the check that actually ran.
 
 Keep real records and trial logs private. Exclude transcripts, credentials, account details and personal paths. Share only with explicit approval. Skip record keeping for trivial work. The [LyteBot weekly brief and report template](docs/lytebot-weekly.md) can review approved evidence and changes since the last review. It permits one proposed experiment or no change. It is a standalone document with no schedule or connection.
 
 ### Optional local checks
+
+Standalone skill exports omit `tools/records.py`. Only a producer handing off a portable checkpoint needs the task validator. Check the specified location once. If absent, report the limitation and keep the draft private and unvalidated. Otherwise validate before transfer and revalidate after each of at most two evidence-backed corrections.
 
 Run from the repository root. The first two commands validate synthetic examples. In the remaining examples replace uppercase placeholders with private files and independently observed values.
 
@@ -100,7 +112,7 @@ The parent owns continuation and final verification. Give authorized workers a b
 
 ## Install or update
 
-The distribution is **2.0.0-m1**. [lytekit.json](lytekit.json) lists each package's source directory and SHA-256 for every required file. Use a trusted checkout of the intended revision. With no arguments the inspector verifies source files against the manifest. With directories supplied it compares direct entries to the reviewed manifest without reading the source packages. For example, check the shared and Claude locations separately.
+This checkout identifies the local **2.0.0-m2f** candidate. See the [M2 release notes](docs/release-2.0.0-m2.md) for the separate M2 baseline and manual update instructions. [lytekit.json](lytekit.json) lists each package's source directory and SHA-256 for every required file. Use a trusted checkout of the intended revision. With no arguments the inspector verifies source files against the manifest. With directories supplied it compares direct entries to the reviewed manifest without reading the source packages. For example, check the shared and Claude locations separately.
 
 ```bash
 python3 tools/inspect_install.py

@@ -5,7 +5,7 @@ description: Recommend a coding client, model and reasoning settings for a subst
 
 # Adaptive Model Router
 
-Adaptive Lytekit · 2.0.0-m1
+Adaptive Lytekit · 2.0.0-m2f
 
 ## Activation
 
@@ -13,7 +13,9 @@ Use this advisory policy for a substantial Control Room handoff to Codex CLI, Cl
 
 Respect the user's chosen client. When the user leaves the choice open, compare plausible clients from all three ecosystems. Any can be the first choice. The user selects the primary configuration. Leave authentication, billing and global settings alone. Give deterministic commands directly when they replace the handoff.
 
-Use the requested workload and current execution mode when working alone. With other active policies, take structure from Adaptive Agent Orchestrator and mode, checks and stopping conditions from Adaptive Execution Controller. Share context and one discovery pass across roles. Reconcile once if access, usage or execution constraints change the plan. Return one handoff without recursive skill calls. The user controls Work's model and execution.
+In an implementing CLI, keep the approved client, model, effort, speed, execution plan and checks. For a fixed experiment or handoff, skip discovery, recall and routing unless a material constraint changes. Stop on unavailable required settings. Read task restrictions before discovery and skip Git for exports or when prohibited.
+
+In the Control Room, use the agreed structure, mode and verification needs. Share one discovery pass and one handoff. Never invoke skills recursively.
 
 ## Discover only what could change the decision
 
@@ -27,7 +29,7 @@ Use the requested workload and current execution mode when working alone. With o
 | Claude Code | Check the backend, `/model`, `/effort`, and Fast mode support and cost if relevant. Consider `opusplan` when its planning/execution split fits. Verify worker overrides separately. [Models](https://code.claude.com/docs/en/model-config) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Fast mode](https://code.claude.com/docs/en/fast-mode) |
 | Antigravity CLI | Check `agy --version`, `agy models` and, when relevant, `agy usage`. Use `/model` for selection and confirm model-specific effort options. [Models](https://antigravity.google/docs/models/) · [CLI reference](https://antigravity.google/docs/cli/reference/) · [Usage](https://antigravity.google/docs/cli/commands/usage/) |
 
-For Antigravity selections read [role, effort and quota controls](references/antigravity.md). For consequential decisions where comparable outcomes could change the choice, use [selective recall](references/experience.md). Check only a few recent matches. Favor verified outcomes under similar tools, versions and constraints. Treat one result as a hypothesis. On a meaningful result or interruption, record successes, failures and uncertainty in an authorized private archive when available. Require review before changing policy.
+Open [Antigravity controls](references/antigravity.md) only for an unresolved Antigravity choice. Use [selective recall](references/experience.md) only if comparable outcomes could change a decision. Treat anecdotes as hypotheses. Keep experience private and optional. Require review for policy changes.
 
 ## Decide and hand off
 
@@ -36,8 +38,6 @@ Compare client, model, effort and supported speed together against remaining wor
 Estimate remaining cost through verified completion. Include planning, context loading, duration, repeated reasoning, growing context, parent and worker calls, goal evaluation, transfer, integration, verification and likely rework. Compare a stronger debugger that may self-correct in fewer cycles with an efficient configuration that can meet the same checks. Lower effort or unit cost can increase total usage. Verify special mode compatibility, native budget units and coverage, including whether workers count. Do not assume an advisory limit will stop execution. Reserve room for final checks. If the plan cannot fit, narrow the next milestone or recommend bounded normal work without dropping criteria.
 
 - For an eligible handoff, give the best-fit client, verified model ID, reasoning, supported speed or mode, justified worker settings and a short rationale. Include one normal or goal prompt with acceptance checks, stops and approval boundaries. Flag unconfirmed settings for picker verification. For Antigravity native Orchestrator include both confirmed role models, efforts and the selection path.
-- In an explicitly activated CLI session, continue silently by default. Reassess at a material change, repeated failures or a transition with substantial work left. Respect stop conditions first. Checkpoint when required access is missing. Recommend a switch only to address a quality risk or when meaningful absolute savings exceed switching, verification and rework at equal quality. Keep the current setup when nearly done or the gain is uncertain. Never switch automatically.
+- In a CLI, keep the agreed setup. For substantial eligible work, give the primary agent the selected client, model and effort for the shared Progress View. Label unconfirmed settings and explain consequential changes briefly. When working independently, include this in one short handoff or status update, honoring quiet requests and visible host progress. Reassess only on material changes such as lost access or repeated failures affecting substantial remaining work. Respect stops and stay with the current setup when nearly done or gains are uncertain.
 - For a worthwhile switch, preserve in-flight work at a safe checkpoint. Give the user the supported selection path and a compact resume note with completed work, paths or branch, remaining work, checks and risks. Resume in a new session if needed. If the user declines, continue with the selected setup without repeating the recommendation unless circumstances change.
 - When the execution strategy justifies multiple clients for independent work or review, route each role against the same shared discovery pass. Weigh fresh perspective against data transfer, setup and verification. Supply handoffs for the user to carry out unless they explicitly authorize a supported transfer. Never automatically launch another client or share credentials or sensitive project data.
-
-Keep discovery proportional. Skip routine routing reports, continuous polling and repeated benchmark research.

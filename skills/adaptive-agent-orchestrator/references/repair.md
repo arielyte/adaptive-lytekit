@@ -2,6 +2,8 @@
 
 Use when a previously supported behavior fails or a bug needs a regression test. The parent owns the acceptance check and the fix. Give the implementation owner write access only to the agreed scope. If available and allowed, use one diagnostic method such as Superpowers systematic-debugging, then verification-before-completion for the final rerun. Skip overlapping procedures. The following decisions connect those methods to the task's evidence.
 
+Only claim observed results for checks that actually ran. Label source deductions and hypotheses. A later check cannot supply observations for a denied probe.
+
 1. **Freeze the failure.** Identify the failing entry point, revision, environment, smallest safe input and exact command. Capture expected behavior from a contract or known-good result independent of the implementation. Write down the observation that would distinguish failure from success.
 2. **Reproduce before editing.** Run the ordinary path and the triggering variant on disposable state. Compare saved output, side effects and return status. If only a different failure occurs, classify it before continuing.
 3. **Find the first divergence.** Change one variable or move the observation point across one boundary at a time. Write a prediction that would disprove the current hypothesis. Record failed predictions so a fresh session can skip them.

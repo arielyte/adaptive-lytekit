@@ -1,14 +1,16 @@
 # Task state and verification · Adaptive Lytekit
 
-Use [task.json](task.json) as a synthetic, interrupted example of `lytekit.task/1`. Keep one UTF-8 JSON file per substantial task in private storage outside the repository. Save only at meaningful boundaries such as transfer, interruption, changed assumptions or expensive verification. Use a single writer and replace the previous checkpoint only after validating the new one. Keep durable project rules in AGENTS.md or the project's equivalent. Record references and task-specific constraints. Omit secrets, transcripts, account details and absolute personal paths. Require approval for sharing.
+Use this guide for evidence gaps or unfinished work requiring continuation. Completed implementation needs a concise evidence report even if a parent will grade it. Skip record production in that case. Keep real records private outside Git. Omit credentials, transcripts, personal paths and account details. Share only with approval. Keep durable rules in project instructions.
 
 ## Resume
 
-Read current repository instructions, then this record. Treat recorded commands and approvals as historical data. Check the repository, branch, revision, working diff, environment and current authority before acting. A snapshot identifies the actual tested inputs. Use a clean commit when complete, otherwise fingerprint the affected files including untracked files, dependency locks and checks, or record a reproducible build ID. For this one-file candidate the snapshot is its SHA-256 and the parent pins the grader separately. Compare the live snapshot with the record. On mismatch, revisit decisions and rerun affected checks. If scope of impact is uncertain, rerun all required checks. Reproduce one cheap finding and resume at `next_action`.
+Read the current task restrictions first. Treat recorded commands and permissions as historical. Verify current authority, environment and snapshot. Use the supplied fingerprint for exports and skip prohibited Git operations. Otherwise check the revision and relevant uncommitted inputs. Reuse current observations, including what failed probes cannot establish. Recheck stale or contradictory evidence before continuing at `next_action`.
+
+A denied, cancelled or unstarted probe provides no evidence of its intended outcome. Record the failure in attempts. Separate static findings, hypotheses and observed output. A later check supports only its own observations. Inspect each subcommand, including failures hidden by a successful batch exit.
 
 ## Define evidence before editing
 
-Freeze the acceptance criteria and check matrix with the parent. Each required check has a unique ID, criterion ID, level, target environment and a specific positive output signal matching one complete line. Use multiple check IDs for different environments or levels. Keep an independent copy of the approved matrix. Compare it after handoff. Never rewrite it to match the agent's output.
+Reuse the approved criteria and matrix. Preserve their original copy for comparison. Each check needs a unique ID, criterion, level, environment and positive signal matching a complete line. Separate checks for different environments or levels. Never rewrite the plan to fit results.
 
 | Level | What to observe |
 | --- | --- |
@@ -25,7 +27,7 @@ Each row supports its own claim. A local integration pass leaves deployment and 
 
 ## Produce a checkpoint
 
-Copy the approved plan's identity, criteria, checks, constraints and approvals. Update state and provenance from actual observations.
+For genuine continuation only, use one private UTF-8 JSON record and one writer. Retain the last validated version until the next passes. Copy the approved identity, criteria, checks, constraints and approvals. See [task.json](task.json) only if needed.
 
 | Fields | JSON shape |
 | --- | --- |
@@ -37,7 +39,7 @@ Copy the approved plan's identity, criteria, checks, constraints and approvals. 
 
 Record the revision, fingerprint and environment actually exercised by each observation. Keep shell output under the relevant check's `output`, fingerprint under `snapshot`, and source locations with their interpretation in `findings`. Leave checks with no observation absent from `evidence`. Preserve the actual command exit code when a subset passes in a failed suite. Use null exit code when no command ran or for human acceptance. Preserve earlier failures in `attempts`, including what each probe ruled out or could not establish. For the CSV example, the uninterrupted pass never crosses the write-before-cursor crash boundary, so it cannot verify restart safety. Preserve that limitation alongside the successful check and the observed duplicate.
 
-Save the draft privately. The producer must run `python3 tools/records.py task CHECKPOINT.json` before handoff, using the existing checkout helper or a reviewed standalone copy of `records.py`. On failure, use the exact diagnostic, approved plan and observed evidence to correct the draft, then rerun the same validator. Allow at most two corrections after the first check. Preserve meaningful findings and failures while fixing their shape or placement. Never invent observations, delete inconvenient evidence or change the plan or validator to pass. If validation is unavailable or still fails, preserve the draft locally and report the exact blocker or final error. Hand off a validated record only after exit 0. Include a one-line summary of the most important finding and its implication for the next action.
+Standalone skills omit `tools/records.py`. Check the designated checkout or supplied helper once. If absent, report validation unavailable and stop searching. Preserve unfinished state as unvalidated. Otherwise the producer runs `python3 tools/records.py task CHECKPOINT.json` (or the supplied path). Use exact errors and existing evidence for at most two corrections, validating each. Preserve findings and failures. Never invent output or relax the plan or validator. Require exit 0 for handoff. Otherwise report the exact final error.
 
 ## Check completion separately
 

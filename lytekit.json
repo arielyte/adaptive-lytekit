@@ -1,11 +1,11 @@
 {
   "product": "Adaptive Lytekit",
-  "version": "2.0.0-m1",
+  "version": "2.0.0-m2f",
   "packages": {
     "adaptive-model-router": {
       "source": ".",
       "files": {
-        "SKILL.md": "2a951ab6aa7122c1e6a7a03162c78dc52be99c90a39e350877ce6739a33c6f46",
+        "SKILL.md": "d3b4bb0b9449488929e8f98cc56b6a72e6ce93281b6b39207c5b4b06cc355ba9",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "references/antigravity.md": "cd158f77c9cb6cea450541b39df13a9f6bdd035b231d1673e6d7559375afafc4",
         "references/experience.md": "82a6c021b567e402153adf1bc05fc0fd027bdff630224eccd91b887740763100",
@@ -15,19 +15,19 @@
     "adaptive-agent-orchestrator": {
       "source": "skills/adaptive-agent-orchestrator",
       "files": {
-        "SKILL.md": "49c07cfcc9c047b0124fc915aba0bc9f9b1b00b7a433366455a9b7da5f18807f",
+        "SKILL.md": "53b1530fda54362dd5fec087a2919d56e422167139fd2fe25827a42bdeb212de",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "references/delegation.md": "87d8339046120d598243b43b708cd7d0a9c1dc00eeaa7382033c6fc8a11a2719",
-        "references/repair.md": "fd7d52bb22274bee93c1b176f43ffd07b4d7f4f0fb21d7f83bb7fdb007cb7faa"
+        "references/repair.md": "132583fd4e1315cf3b0f68e7daf628f8617ba674eeda48aaaacf7b9477d0b0d0"
       }
     },
     "adaptive-execution-controller": {
       "source": "skills/adaptive-execution-controller",
       "files": {
-        "SKILL.md": "bc05a819e8c2b010ae1211bc3436ec1084feef7ed68babadeaf9897169d0ed3f",
+        "SKILL.md": "0476de9708c3e03d0770148b020dc456162b5f3036c4de5c76c7ebcd821bf0cc",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "references/controls.md": "66d37ca294b50b8217dd95eeda52fb32b5d47a24066a2286e8d69cb042d94148",
-        "references/evidence.md": "83647f61bf671e8ac6cbf693b29689277672f94688dc3f35e295bed753468039",
+        "references/evidence.md": "0f97df19583811a9c1c305ce45e09aab570bd5ae742afd2cdd487ec68e4702ff",
         "references/task.json": "dcbc792d45245b9146660989db67384fda28cc72d9315856dc33885983789039"
       }
     }

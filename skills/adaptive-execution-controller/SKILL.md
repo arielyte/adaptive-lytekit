@@ -5,11 +5,21 @@ description: Choose execution mode, verification and stopping conditions for sub
 
 # Adaptive Execution Controller
 
-Adaptive Lytekit · 2.0.0-m1
+Adaptive Lytekit · 2.0.0-m2f
 
 Use only for a substantial Control Room handoff to a supported coding CLI or when the user explicitly invokes this skill in that CLI. Skip ordinary chat and direct ChatGPT Work, including implementation, edits, GitHub operations and uploads. The user controls Work's settings and execution. Discovery alone is not consent.
 
-Work independently with current settings. If other adaptive policies are active, use the orchestrator's structure, pass mode, expected duration, checks and limits to the router, and share one context and discovery pass. Reconcile once if access, usage or autonomy changes the choice. Return one handoff. Never invoke skills recursively. A recommendation does not authorize starting a goal, changing permissions or enabling persistence.
+In a coding CLI, read the task restrictions before discovery. Skip Git for exports or where prohibited. Reuse the approved plan, model, effort, checks and stops unless circumstances materially change. Use native tools. Skip mode selection for a fixed assignment.
+
+In the Control Room, use the agreed structure, share mode and checks with the router and return one handoff. Work independently if needed. Never invoke skills recursively. Recommendations grant no authority to launch goals, change permissions or enable persistence.
+
+## Progress View
+
+For substantial eligible work, the primary agent shares one short workflow with the selected configuration, execution strategy, justified agent count and major stages as relevant. Use an existing plan display or structured Markdown in graphical ChatGPT or Codex Desktop when available. Use a short text workflow in Codex CLI, Claude Code and Antigravity CLI, or when graphical rendering is unavailable. Label stages planned in planning-only handoffs.
+
+Show pending, active, completed and blocked stages as they matter. Update in one or two short sentences at significant transitions, findings, plan changes, verification results or blockers that need the user. Give a plain-English reason for consequential decisions. Distinguish a plan, an attempt, an executed check and a verified result. Mark completion only with evidence. Report final outcomes and uncertainty. Keep private reasoning private and avoid unobserved progress, measurements or worker activity.
+
+Skip the workflow for trivial tasks and deterministic commands. Honor quiet requests, reuse visible host progress and avoid tool narration, redraws and extra calls, polling or research for updates. Use ordinary messages. If intermediate updates are unavailable, give a plan where possible and a concise final summary. Never simulate streaming or assume live diagram updates.
 
 ## Choose the simplest sufficient mode
 
@@ -30,7 +40,7 @@ Give one pasteable prompt with the following details, scaled to the task. Includ
 2. Define success with observable thresholds and required checks. Require a final mapping from each criterion to commands, results and artifacts, including failures and unrun checks. Effort, changed files and a client completion message prove nothing alone. Never weaken tests, hide failures, change criteria or silently drop scope.
 3. Give the approved native budget if configured and an advisory correction bound appropriate to the work. Reserve capacity for final verification. Count progress only for new evidence, a narrowed cause or a passing check. Retry with a changed hypothesis. For example, checkpoint after two unproductive attempts, sooner for an identical failure with no new evidence.
 4. End on verified success. Otherwise stop incomplete at the approved limit, stalled progress, missing access or dependencies, a required decision, or the edge of authorized scope. Never bypass permissions or request secrets in chat. Require specific approval to publish or deploy. Identify the missing prerequisite and safe next action. Preserve valid partial results.
-5. On cancellation stop immediately. On a changed goal stop pursuing the old objective and reassess the new scope. At a handoff or interruption record revision and paths, verified and outstanding criteria, failed attempts, blocker, known budget state and next safe check. Resume only within current authorization after rechecking state.
+5. Stop immediately on cancellation. Reassess changed goals. Resume unfinished work only after checking authority, state and remaining budget.
 
 A prompt clause is advisory. Distinguish native token, time and turn controls by unit and scope. Never infer exact cost, remaining quota or a hard cutoff. If the client can keep retrying, include its actual stop action for the user. Verify inactive state before claiming it stopped. Never mark blocked work successful to break a loop.
 
@@ -42,6 +52,10 @@ Choose depth based on uncertainty, regression risk and the consequences of a mis
 - **Standard** for behavioral changes with bounded impact. Reproduce a reported failure, run the focused check and affected regression tests, and map results to acceptance criteria.
 - **Deep** for consequential or uncertain changes. Protect the acceptance matrix, use the required runtime or environment, and test critical checks against a known fault when feasible. Use independent verification if an ambiguous oracle or costly silent failure warrants it.
 
-Run each useful check once on the relevant snapshot. Rerun affected evidence after edits. At a meaningful interruption or transfer, preserve decisions, findings, failed probes and the next action using the [evidence guide](references/evidence.md) and [task example](references/task.json). The producer runs the existing `records.py task` validator before handoff and has at most two evidence-backed corrections. Report the exact remaining failure or unavailable validator if blocked. Keep drafts outside Git. On resume, check current instructions, scope and state, and carry forward what earlier probes could and could not establish. For a known exported fixture, check the supplied fingerprint in its directory and skip Git discovery.
+Report direct observations only from actual execution and captured results. Distinguish source findings from hypotheses. Denied, cancelled or failed-to-start diagnostics cannot establish the intended result. Check individual commands in batches. Attribute later corroboration to the new check alone. Recheck affected evidence after edits.
 
-The parent owns the bounded goal and final checks. Keep workers finite. Consult [client controls and recurring work](references/controls.md) only for native goals or monitoring. Require explicit authorization, frequency, scope, expiry or cancellation, and permitted actions before scheduling.
+For completed work give a concise evidence report, even when independent grading remains. Skip checkpoint files, templates and validator discovery. Use the [evidence guide](references/evidence.md) only for unresolved evidence questions or continuation.
+
+For unfinished work needing interruption recovery or transfer, preserve revision, paths, decisions, verified and outstanding criteria, failed probes, blockers, budget and next action privately. Consult the [task example](references/task.json) only for format questions. Check once for the separately supplied records.py at its designated path. If unavailable, report the limitation and keep the draft unvalidated without further searches. Require producer validation before handoff, at most two evidence-backed corrections with revalidation and the exact final error if blocked. On resume verify scope and fingerprint and reuse current findings with their limitations.
+
+The parent owns goals and final checks. Keep workers finite. Read [controls](references/controls.md) only for unresolved native goal or scheduling details. Require authorization, frequency, time zone, scope, expiry or cancellation and permitted actions before scheduling.

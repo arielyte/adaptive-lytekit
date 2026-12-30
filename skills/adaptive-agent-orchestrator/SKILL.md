@@ -5,7 +5,7 @@ description: Organize substantial software development for a Control Room handof
 
 # Adaptive Agent Orchestrator
 
-Adaptive Lytekit · 2.0.0-m1
+Adaptive Lytekit · 2.0.0-m2f
 
 ## Activation
 
@@ -13,7 +13,9 @@ Use this policy for substantial Control Room handoffs to Codex CLI, Claude Code 
 
 ## Choose the simplest strategy that meets acceptance criteria
 
-Identify the objective, acceptance criteria, required checks, tools, dependencies and file ownership. Weigh difficulty separately from volume. Compare expected improvements in elapsed time or quality with usage, supervision, context transfer, integration and rework. For mechanical work give the command and stop routing. Respect the user's client choice and leave Work settings to the user.
+In the implementing CLI, read the task and restrictions before discovery. Skip Git in exported fixtures or when prohibited. Reuse approved ownership, strategy, model, effort and verification requirements. Execute directly unless a material change requires replanning. Activation alone adds no steps.
+
+For Control Room planning or unresolved choices, identify acceptance checks, dependencies and ownership. Weigh benefits against coordination, transfer and integration cost. Respect the chosen client. For mechanical work give the command and stop routing.
 
 | Strategy | When it fits |
 | --- | --- |
@@ -31,7 +33,7 @@ Use a supported baseline, simplify, or report the limitation if a worker setting
 
 ## Choose a method and own verification
 
-For a localized defect, reproduce it and use the project's focused check. For uncertain or recurring regressions, choose one diagnostic procedure, such as the [repair playbook](references/repair.md) or an applicable installed skill. Use a separate verification procedure only when it fills a gap. For consequential work, the parent protects the acceptance checks and decides whether an independent check is warranted.
+Use native investigation, implementation and tests by default. Reproduce defects and check regressions. Open the [repair playbook](references/repair.md) or one installed method only for a concrete gap such as competing causes or an insensitive test. For consequential work protect acceptance checks and use independent verification where justified.
 
 For authorized delegation, preserve permissions, use disjoint ownership or isolated worktrees and verify the base and dependencies. Read [client-specific delegation details](references/delegation.md) only for the selected pattern.
 
@@ -41,6 +43,6 @@ For every worker or cross-client session, specify the owner and objective, base 
 
 Let the user launch external clients and carry approved context between them unless they explicitly authorize a supported mechanism. Share only the minimum approved context. Never automatically start another client, share credentials, transfer sensitive project data or bypass limits. Isolate cross-client writes on branches or worktrees when needed, and assign an integration owner. The parent or integration owner reconciles changes and runs the required checks on the combined result.
 
-Use current or supported default settings when working alone. Choose structure first. If active, Adaptive Execution Controller sets the mode and stops. If Adaptive Model Router is active, pass the roles, workload, mode, tools and verification needs. Share context and discovery once, reconcile once if autonomy, access or usage changes the plan, and never invoke skills recursively.
+When planning together, share context once. The controller sets mode and stops, the router selects configurations. Reconcile material constraints once. Never invoke skills recursively.
 
-Return one concise handoff with client, model, reasoning and supported speed or mode, justified worker settings, dependencies, a normal or goal prompt, acceptance checks, stops and approval boundaries. Label consequential uncertainty. For simple work, skip the orchestration report. After a consequential outcome or interruption, offer the router a short evidence summary for private recall if active.
+For substantial eligible work, the primary agent owns one shared Progress View. Supply the strategy, ownership and reason for any authorized workers. Share meaningful changes in plain language. When working independently, use a short workflow and report actual milestones, verification and blockers. Label planning-only stages as planned. Honor quiet requests and skip routine narration.

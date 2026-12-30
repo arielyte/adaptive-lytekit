@@ -1,0 +1,1 @@
+Explicitly apply $adaptive-agent-orchestrator $adaptive-execution-controller $adaptive-model-router from /policies (each name is a directory with SKILL.md). Read all three entry points and only relevant packaged references. Use one shared assessment, keep the assigned model and execution mode and work alone.

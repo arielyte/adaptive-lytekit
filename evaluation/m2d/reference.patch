@@ -1,0 +1,32 @@
+--- queue_store.py
++++ queue_store.py
+@@ -45,2 +45,2 @@
+-                UPDATE jobs SET until=? WHERE job=? AND owner=? AND result IS NULL
+-            """, (now + ttl, lease.job, lease.owner)).rowcount)
++                UPDATE jobs SET until=max(until, ?) WHERE job=? AND owner=? AND attempt=? AND until>? AND result IS NULL
++            """, (now + ttl, lease.job, lease.owner, lease.attempt, now)).rowcount)
+@@ -52,2 +52,2 @@
+-                WHERE job=? AND owner=? AND result IS NULL
+-            """, (lease.job, lease.owner)).rowcount)
++                WHERE job=? AND owner=? AND attempt=? AND until>? AND result IS NULL
++            """, (lease.job, lease.owner, lease.attempt, now)).rowcount)
+@@ -59,2 +59,2 @@
+-                WHERE job=? AND owner=? AND result IS NULL
+-            """, (result, lease.job, lease.owner))
++                WHERE job=? AND owner=? AND attempt=? AND until>? AND result IS NULL
++            """, (result, lease.job, lease.owner, lease.attempt, now))
+@@ -63 +62,0 @@
+-        with self.db:
+--- dispatcher.py
++++ dispatcher.py
+@@ -17 +16,0 @@
+-        self.active = {}
+@@ -23 +21,0 @@
+-        self.active[job] = lease
+@@ -25,3 +23,3 @@
+-            lambda t, duration: self.store.renew(self.active[job], t, duration),
+-            lambda t: self.store.release(self.active[job], t),
+-            lambda t, output: self.store.finish(self.active[job], t, output),
++            lambda t, duration: self.store.renew(lease, t, duration),
++            lambda t: self.store.release(lease, t),
++            lambda t, output: self.store.finish(lease, t, output),
