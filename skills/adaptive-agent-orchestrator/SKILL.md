@@ -5,7 +5,7 @@ description: Organize substantial software development for a Control Room handof
 
 # Adaptive Agent Orchestrator
 
-Adaptive Lytekit · 2.0.0-m3
+Adaptive Lytekit · 2.0.0-m5
 
 ## Activation
 

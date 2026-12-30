@@ -1,4 +1,4 @@
-# Adaptive Lytekit 2.0 · Milestone 3
+# Adaptive Lytekit 2.0 · Milestone 5
 
 Adaptive Lytekit helps a coding agent choose a method, continue interrupted work and show which requirements it verified. It runs as three independent [Agent Skills](https://agentskills.io/specification) for Codex CLI, Claude Code and Google Antigravity CLI (`agy`). The original skill names and root router layout still work. The optional local tools and evaluation use Python 3 standard library only. No server or database setup is needed.
 
@@ -128,97 +128,30 @@ The parent owns continuation and final verification. Give authorized workers a b
 
 ## Install or update
 
-This checkout identifies the local **2.0.0-m3** candidate. See the [M3 release notes](docs/release-2.0.0-m3.md) for evidence, practical evaluations and manual updates. [lytekit.json](lytekit.json) lists each package's source directory and SHA-256 for every required file. Use a trusted checkout of the intended revision. With no arguments the inspector verifies source files against the manifest. With directories supplied it compares direct entries to the reviewed manifest without reading the source packages. For example, check the shared and Claude locations separately.
+This checkout identifies **2.0.0-m5**. See the [quick start](docs/install.md) for Codex CLI, Claude Code, Antigravity CLI and manual ChatGPT uploads. The three skills remain independently installable. The optional Python utility uses the same [package manifest](lytekit.json) as the existing read-only inspector.
+
+Run from a trusted copy of the intended release. First preview the installation, then apply it if the destination and plan are correct.
 
 ```bash
-python3 tools/inspect_install.py
-python3 tools/inspect_install.py "$HOME/.agents/skills"
-python3 tools/inspect_install.py "$HOME/.claude/skills"
+python3 -B tools/install_lytekit.py install codex
+python3 -B tools/install_lytekit.py install codex --apply
+python3 -B tools/install_lytekit.py status codex
 ```
 
-Exit 0 means the requested content matched, 1 flags installation findings and 2 indicates a source mismatch or invalid arguments. Pass multiple roots together only for overlapping discovery locations in one client. A missing direct entry can still be discovered through the root checkout. The inspector checks standard names and simple frontmatter aliases. It reports directory links separately from ordinary directories, which could be copies or checkouts. An intentional local customization also appears as drift. Inaccessible locations are unknown. Extra files, client precedence, recursive discovery, effective activation and remotely uploaded ChatGPT packages are outside this check.
-
-Stage standalone copies or Control Room uploads in a new directory outside the checkout and client skill roots.
-
-```bash
-python3 tools/inspect_install.py --stage /tmp/lytekit-release
-python3 tools/inspect_install.py /tmp/lytekit-release
-```
-
-Staging copies only the files listed in the manifest. Package or upload each named subdirectory separately. Keep private records outside Git and outside the manifest. Each exported skill has its own references, including synthetic examples where applicable. For standalone utilities, copy `lytekit.json` and the two Python tools while preserving the `tools/` directory. Installation inspection with a target directory and all record commands then work without the source checkout.
+Use `claude` or `antigravity` instead of `codex` for the other CLI defaults. Codex and Antigravity share the same personal skill directory by default. Keep existing symlinks or manual copies and inspect them with `tools/inspect_install.py`. The installer manages only its own copies. For updates, backup recovery, one-skill installs and standalone exports, see the [installation guide](docs/install.md).
 
 ### Personal links on Linux
 
-Check the client's skill list first. Omit names already discovered elsewhere. For Claude, configure manual use below before linking. Run the desired lines from the reviewed checkout in Bash with GNU `ln`. The function skips existing files, directories and symlinks, including broken links. Inspect skipped entries if they point elsewhere.
-
-```bash
-skill_source="$(pwd -P)"
-link_adaptive_skills() {
-  local destination="$1" name source_dir
-  shift
-  mkdir -p "$destination" || return 1
-  for name in "$@"; do
-    source_dir="$skill_source/skills/$name"
-    if [[ "$name" == adaptive-model-router ]]; then
-      source_dir="$skill_source"
-    fi
-    [[ -f "$source_dir/SKILL.md" ]] || return 1
-    if [[ -e "$destination/$name" || -L "$destination/$name" ]]; then
-      printf 'Already present: %s\n' "$destination/$name"
-      continue
-    fi
-    ln -sT "$source_dir" "$destination/$name" || return 1
-  done
-}
-skills=(adaptive-model-router adaptive-agent-orchestrator adaptive-execution-controller)
-# Shared by Codex and local Antigravity
-link_adaptive_skills "$HOME/.agents/skills" "${skills[@]}"
-# Optional Claude Code installation, after configuring manual use below
-link_adaptive_skills "$HOME/.claude/skills" "${skills[@]}"
-```
-
-**Existing Codex users may already have the controller.** In a disposable home, Codex 0.180.0 discovered both nested packages through the root checkout link alone. Adding sibling links to the same targets still produced one entry each. Check each client's list separately. [Antigravity scans one level deep](https://antigravity.google/docs/customization-discovery/), so give it direct links for missing names. To expose only the router in Codex, use a separate named folder containing every router file in the manifest instead of linking the whole checkout.
-
-To add only the controller, replace `"${skills[@]}"` with `adaptive-execution-controller` in the desired call. Keep the checkout in place. Links follow local edits immediately. For an existing Git checkout at `~/.agents/skills/adaptive-model-router`, keep it there and link missing siblings from that checkout. After publication and review, a clean checkout with the intended upstream can update with `git pull --ff-only`. Reload the clients after updates.
-
-For existing copies, compare all files with the intended package. For example, `diff -ru "$HOME/.claude/skills/adaptive-model-router/references" references` checks the router resources. Preserve customizations and backups outside discovery roots. After review refresh the complete package, inspect again and reload the client. Updating only `SKILL.md` leaves older copies incomplete.
+The root router link still points to the checkout. Direct links for the other skills point to their named directories under `skills/`. Check the native list for existing entries before adding links. Codex can discover the nested skills through the router checkout link. Antigravity's direct scan needs a separate entry for each skill. For only the router, use a complete standalone router directory. [Antigravity discovery rules](https://antigravity.google/docs/customization-discovery/).
 
 ### Explicit invocation and discovery
 
-| Client | Structure | Execution | Routing |
-| --- | --- | --- | --- |
-| Codex CLI | `$adaptive-agent-orchestrator` | `$adaptive-execution-controller` | `$adaptive-model-router` |
-| Claude Code | `/adaptive-agent-orchestrator` | `/adaptive-execution-controller` | `/adaptive-model-router` |
-| Antigravity CLI | `/adaptive-agent-orchestrator` | `/adaptive-execution-controller` | `/adaptive-model-router` |
-
-**[Codex](https://learn.chatgpt.com/docs/build-skills).** All three packages set `allow_implicit_invocation: false`. Check `/skills` or the `$` picker and restart if needed. For example, type `$adaptive-agent-orchestrator $adaptive-execution-controller $adaptive-model-router Prepare a handoff for the import repair.`
-
-**[Claude Code](https://code.claude.com/docs/en/skills).** Merge the following entries into the existing `skillOverrides` object in `~/.claude/settings.json`. Preserve other settings. Alternatively select `user-only` in the project’s `/skills` menu. On older versions add `disable-model-invocation: true` to Claude-only copies. Keep shared files portable.
-
-```json
-{
-  "skillOverrides": {
-    "adaptive-model-router": "user-invocable-only",
-    "adaptive-agent-orchestrator": "user-invocable-only",
-    "adaptive-execution-controller": "user-invocable-only"
-  }
-}
-```
-
-Check `/skills` and use `/reload-skills` or restart. Supported interactive terminals can stack the three slash names at the start of one message. Print mode and SDK calls expand only the first. Submit a proposed native goal separately after review.
-
-**[Antigravity CLI](https://antigravity.google/docs/cli/reference/).** Reuse the shared links. Check `/skills` and run `/skills reload` after changes. Invoke a skill by its slash name. Do not assume Claude-style stacking. For a combined handoff you can supply the three reviewed instructions explicitly in one request.
-
-Antigravity can [discover skills automatically](https://antigravity.google/docs/skills/). Explicit use here is an instruction, without a documented manual-only switch. `disable-slash-command` hides manual invocation while leaving discovery active. Neither Codex nor Claude settings protect this client. To hide the entries in a workspace, merge this top-level [exclusion](https://antigravity.google/docs/customization-discovery/) into `.agents/skills.json`. Check legacy locations for overrides, reload and confirm the entries disappeared. This also hides slash commands. Supply the reviewed instructions manually when needed.
-
-```json
-{
-  "exclude": ["adaptive-model-router", "adaptive-agent-orchestrator", "adaptive-execution-controller"]
-}
-```
+Use the [client-specific quick start](docs/install.md#quick-start) for activation commands, reload behavior and manual-use settings.
 
 ## Evidence and roadmap
 
 M3B produced two correct notice-cache repairs. The revised policy loaded fewer optional references and returned less tool output, while elapsed time increased. Historical findings, including the unfavorable M2D comparison, remain in [TESTING.md](TESTING.md).
 
 Evaluate the new engineering guides during authorized project work with the project's own checks. Start with one user journey or operational change and record verification quality, rework and whole-task effort. See the [practical evaluation options](docs/release-2.0.0-m3.md#practical-evaluation).
+
+See the [M5 release notes](docs/release-2.0.0-m5.md) for the installer validation and current client compatibility.

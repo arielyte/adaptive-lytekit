@@ -5,7 +5,7 @@ description: Choose execution mode, verification and stopping conditions for sub
 
 # Adaptive Execution Controller
 
-Adaptive Lytekit · 2.0.0-m3
+Adaptive Lytekit · 2.0.0-m5
 
 Use only for a substantial Control Room handoff to a supported coding CLI or when the user explicitly invokes this skill in that CLI. Skip ordinary chat and direct ChatGPT Work, including implementation, edits, GitHub operations and uploads. The user controls Work's settings and execution. Discovery alone is not consent.
 

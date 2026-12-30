@@ -5,7 +5,7 @@ description: Recommend a coding client, model and reasoning settings for a subst
 
 # Adaptive Model Router
 
-Adaptive Lytekit · 2.0.0-m3
+Adaptive Lytekit · 2.0.0-m5
 
 ## Activation
 
