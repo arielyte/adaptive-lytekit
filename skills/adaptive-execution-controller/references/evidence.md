@@ -4,7 +4,7 @@ Use this guide for evidence gaps or unfinished work requiring continuation. Comp
 
 ## Resume
 
-Read the current task restrictions first. Treat recorded commands and permissions as historical. Verify current authority, environment and snapshot. Use the supplied fingerprint for exports and skip prohibited Git operations. Otherwise check the revision and relevant uncommitted inputs. Reuse current observations, including what failed probes cannot establish. Recheck stale or contradictory evidence before continuing at `next_action`.
+Read the current task restrictions first. Treat recorded commands and permissions as historical. Verify current authority, environment and snapshot. Use the supplied fingerprint for exports and skip prohibited Git operations. Otherwise check the revision and relevant uncommitted inputs. Use native resume or compaction when supported. Reuse current observations with their scope and failed probes with their limitations. Record source locations, open questions and the next useful check in the existing fields. Reopen only the source or evidence that can resolve them. Recheck stale or contradictory evidence before continuing at `next_action`.
 
 A denied, cancelled or unstarted probe provides no evidence of its intended outcome. Record the failure in attempts. Separate static findings, hypotheses and observed output. A later check supports only its own observations. Inspect each subcommand, including failures hidden by a successful batch exit.
 

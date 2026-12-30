@@ -5,7 +5,7 @@ description: Recommend a coding client, model and reasoning settings for a subst
 
 # Adaptive Model Router
 
-Adaptive Lytekit · 2.0.0-m2f
+Adaptive Lytekit · 2.0.0-m3
 
 ## Activation
 
@@ -33,11 +33,11 @@ Open [Antigravity controls](references/antigravity.md) only for an unresolved An
 
 ## Decide and hand off
 
-Compare client, model, effort and supported speed together against remaining work, tools, permissions and quality requirements. Compare separate provider allowances and shared quota groups independently. Pro access establishes neither availability nor a reason to maximize effort. Keep rate limits, tokens, tiers, API prices and credits distinct. Avoid fixed rankings. Describe expected savings qualitatively unless measured.
+For an open choice, use the required tools and context demands from the task. Confirm decision-critical tool access in the selected session once, including any required runtime or browser. Keep the approved configuration if an allowed fallback meets the same checks. Otherwise report the missing capability or revisit the handoff. Consider how much source, tool output and verified state must carry across steps. Compare separate provider allowances and shared quota groups independently. Pro access establishes neither availability nor a reason to maximize effort. Keep rate limits, tokens, tiers, API prices and credits distinct. Avoid fixed rankings. Describe expected savings qualitatively unless measured.
 
 Estimate remaining cost through verified completion. Include planning, context loading, duration, repeated reasoning, growing context, parent and worker calls, goal evaluation, transfer, integration, verification and likely rework. Compare a stronger debugger that may self-correct in fewer cycles with an efficient configuration that can meet the same checks. Lower effort or unit cost can increase total usage. Verify special mode compatibility, native budget units and coverage, including whether workers count. Do not assume an advisory limit will stop execution. Reserve room for final checks. If the plan cannot fit, narrow the next milestone or recommend bounded normal work without dropping criteria.
 
 - For an eligible handoff, give the best-fit client, verified model ID, reasoning, supported speed or mode, justified worker settings and a short rationale. Include one normal or goal prompt with acceptance checks, stops and approval boundaries. Flag unconfirmed settings for picker verification. For Antigravity native Orchestrator include both confirmed role models, efforts and the selection path.
-- In a CLI, keep the agreed setup. For substantial eligible work, give the primary agent the selected client, model and effort for the shared Progress View. Label unconfirmed settings and explain consequential changes briefly. When working independently, include this in one short handoff or status update, honoring quiet requests and visible host progress. Reassess only on material changes such as lost access or repeated failures affecting substantial remaining work. Respect stops and stay with the current setup when nearly done or gains are uncertain.
+- For substantial eligible CLI work, give the primary agent the selected configuration for the shared Progress View. Label unconfirmed settings and explain consequential changes briefly. When working independently, include this in one short handoff or status update, honoring quiet requests and visible host progress. Reassess only on material changes such as lost access or repeated failures affecting substantial remaining work. Respect stops and stay with the current setup when nearly done or gains are uncertain.
 - For a worthwhile switch, preserve in-flight work at a safe checkpoint. Give the user the supported selection path and a compact resume note with completed work, paths or branch, remaining work, checks and risks. Resume in a new session if needed. If the user declines, continue with the selected setup without repeating the recommendation unless circumstances change.
 - When the execution strategy justifies multiple clients for independent work or review, route each role against the same shared discovery pass. Weigh fresh perspective against data transfer, setup and verification. Supply handoffs for the user to carry out unless they explicitly authorize a supported transfer. Never automatically launch another client or share credentials or sensitive project data.

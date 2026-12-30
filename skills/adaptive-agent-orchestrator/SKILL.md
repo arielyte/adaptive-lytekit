@@ -5,7 +5,7 @@ description: Organize substantial software development for a Control Room handof
 
 # Adaptive Agent Orchestrator
 
-Adaptive Lytekit · 2.0.0-m2f
+Adaptive Lytekit · 2.0.0-m3
 
 ## Activation
 
@@ -33,7 +33,20 @@ Use a supported baseline, simplify, or report the limitation if a worker setting
 
 ## Choose a method and own verification
 
-Use native investigation, implementation and tests by default. Reproduce defects and check regressions. Open the [repair playbook](references/repair.md) or one installed method only for a concrete gap such as competing causes or an insensitive test. For consequential work protect acceptance checks and use independent verification where justified.
+Use native navigation and tests for routine work. For uncertain work, start with applicable instructions, the failing entry point, its contract and the closest check. Follow the relevant caller, dependency or state boundary when a finding or unresolved hypothesis warrants it. Use scoped symbol searches and bounded source reads. Stop expanding once the evidence supports the decision and affected checks.
+
+Choose one tool for the question. Use scoped text or language navigation, existing runners and authorized runtime inspection as needed. Bound output while keeping diagnostics and exit status. Check availability once, use an adequate fallback or report what remains blocked. Never install automatically.
+
+Reproduce defects and protect consequential acceptance checks. Open an optional method only for a concrete gap after considering project and installed methods.
+
+| Gap | Optional guide |
+| --- | --- |
+| Competing causes or an insensitive regression test | [Regression repair](references/repair.md) |
+| A user journey or compatibility contract crosses an affected seam | [Full-stack engineering](references/full-stack.md) |
+| Affected visual, responsive or interaction requirements need additional checks | [Visual engineering](references/visual-engineering.md) |
+| Consequential infrastructure or security scope, defensive verification or recovery needs clarification | [Infrastructure and security engineering](references/infrastructure-security.md) |
+
+For affected contracts, identify owners and follow the relevant boundary. Preserve the project's design and verify affected UI states and widths. Skip guides where focused checks already suffice.
 
 For authorized delegation, preserve permissions, use disjoint ownership or isolated worktrees and verify the base and dependencies. Read [client-specific delegation details](references/delegation.md) only for the selected pattern.
 

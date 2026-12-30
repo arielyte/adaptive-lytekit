@@ -408,3 +408,33 @@ Version metadata and package hashes were refreshed without changing execution po
 [Scenario walkthroughs and representative Desktop and CLI messages](evaluation/milestone-2f.md). The local candidate is identified as 2.0.0-m2f. The staged 2.0.0-m2 distribution and separate pre-edit source archive both passed checksum verification. M2D and M2E benchmark inputs and evaluation records matched the pre-edit source byte-for-byte.
 
 All 29 deterministic tests passed. Fresh M2F exports contained exactly the 14 files in the three package manifests. Each export matched its pinned hashes and passed the skill validator. The scenarios were reviewed against the text policy. Live progress display, model adherence and usage overhead remain unmeasured.
+
+## M3A · Context engineering and tool selection
+
+[Research, ten scenarios and comparison protocol](evaluation/milestone-3a.md). Clean baseline `7c6ee0b`. All 30 deterministic tests passed. The synthetic notice fixture ran in an export with 40 unrelated archive files. The public cold smoke passed for all controls. The protected grader accepted 4/4 cases on the reference and rejected the broken starter and cache bypass at 2/4 each for the expected assertions. The existing recall and portable continuation tests passed. All three standalone exports matched their refreshed manifests and passed skill validation. M2D and M2E evidence and the record validator were unchanged. The scenarios were reviewed against the policies. No new inference ran and context savings remain unmeasured.
+
+## M3B · Context efficiency, Arm A
+
+[Preparation and baseline evidence](evaluation/milestone-3b.md). Both fixture exports matched and both offline isolation probes and six policy validators passed. All 30 deterministic tests passed. The authorized original-policy arm ran once, exited 0 in 35.471 s, and passed the cold smoke and 4/4 protected checks on an independent copy. Only the cache implementation changed. It reproduced the warm-cache failure before editing, explained the cold smoke limitation and verified the nearby compatibility cases. It listed 40 archive paths but opened none of those files. It read one historical note and one optional repair reference. No checkpoint, correction or steering occurred.
+
+Reported input was 100,658 tokens, including 92,489 cached and 8,169 uncached. Output was 1,299 tokens and total logged shell output was 28,469 bytes. Frozen inputs and private evidence matched their hashes. No trial processes remained. Arm B awaits separate authorization.
+
+### M3B · Arm B and completed comparison
+
+[Independent grading, context measurements and LyteBot brief](evaluation/milestone-3b.md#completed-pair--arm-b-and-comparison). One authorized Arm B session completed under the frozen harness. Both candidates passed 4/4 protected cases and were byte-identical. B read the same six relevant fixture files as A and skipped the optional playbook and historical note. Both listed 40 archive paths without opening their contents. Both reproduced the shared-cache defect and verified compatibility. Neither created a checkpoint, required steering or made a correction after editing.
+
+B returned 26,086 logged shell bytes versus 28,469 and used 7,783 uncached input tokens versus 8,169. B took 37.377 s versus 35.471 s and ran two additional shell executions with the same six tool calls. The result supports task-specific selective retrieval with mixed whole-session efficiency. All 30 deterministic tests, frozen hashes, private evidence digests, both trial exports, fresh standalone manifests and skill validators passed. No matching trial processes remained.
+
+## M3C · Full-stack engineering
+
+[Audit, eight scenario walkthroughs and practical evaluation](evaluation/milestone-3c.md). All 31 deterministic tests passed, including the new evidence test covering a mock standing in for a real service, blocked browser verification and a local pass with deployed verification outstanding. The M2D rollback and M3A cache negative controls still passed their expected rejection checks. All three standalone packages matched the refreshed manifest and passed skill validation. The original M3B frozen inputs, policy exports, candidates and private review digests verified. No live full-stack application, browser flow or inference session was run for this milestone.
+
+## M3D · Frontend and visual engineering
+
+[Research, eight scenarios and practical evaluation](evaluation/milestone-3d.md). All 32 deterministic tests passed. The new synthetic evidence test verified that capture, build and automated scan results leave visual inspection, interaction, keyboard checks and human approval open until separately evidenced. All three standalone packages matched their refreshed hashes and passed skill validators. The frozen M3B inputs, both original policy exports, both candidate digests and the private review digests still verified. M3A–C evidence was retained. No browser flow or additional inference session ran.
+
+## M3E–F · Infrastructure, security and local M3 candidate
+
+[Infrastructure and security review](evaluation/milestone-3e.md) and [M3 release notes](docs/release-2.0.0-m3.md). The new synthetic evidence controls reject a simulation offered as staging permission evidence, a clean scan offered as verified remediation, blocked rollback, and staging evidence attached to a production claim. M3E passed 33 tests before consolidation. After consolidating optional guide selection and evidence wording, all 33 tests passed again. The 2.0.0-m3 source manifest and all three staged packages verified. Their 17 skill files matched the allowlist and passed skill validators.
+
+M2D and M2E frozen inputs verified with their archived manifests. M3B frozen inputs, both policy exports, both candidate checksums and private review checksums verified. A targeted source and staged-file scan found only synthetic record examples and no credential patterns, private execution artifacts or personal paths. The audit covered the proposed file set rather than Git history. No live infrastructure checks, deployments or new inference sessions ran.

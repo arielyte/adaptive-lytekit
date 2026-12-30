@@ -5,7 +5,7 @@ description: Choose execution mode, verification and stopping conditions for sub
 
 # Adaptive Execution Controller
 
-Adaptive Lytekit · 2.0.0-m2f
+Adaptive Lytekit · 2.0.0-m3
 
 Use only for a substantial Control Room handoff to a supported coding CLI or when the user explicitly invokes this skill in that CLI. Skip ordinary chat and direct ChatGPT Work, including implementation, edits, GitHub operations and uploads. The user controls Work's settings and execution. Discovery alone is not consent.
 
@@ -52,10 +52,12 @@ Choose depth based on uncertainty, regression risk and the consequences of a mis
 - **Standard** for behavioral changes with bounded impact. Reproduce a reported failure, run the focused check and affected regression tests, and map results to acceptance criteria.
 - **Deep** for consequential or uncertain changes. Protect the acceptance matrix, use the required runtime or environment, and test critical checks against a known fault when feasible. Use independent verification if an ambiguous oracle or costly silent failure warrants it.
 
-Report direct observations only from actual execution and captured results. Distinguish source findings from hypotheses. Denied, cancelled or failed-to-start diagnostics cannot establish the intended result. Check individual commands in batches. Attribute later corroboration to the new check alone. Recheck affected evidence after edits.
+Match evidence to the claim. Report the artifact, actual components, environment and verification scope. Separate builds, mocks and simulations from runtime and deployment observations. For UI work, distinguish capture, rendered inspection, interaction, automated accessibility and human approval. For security work, separate detection, applicability, exploitability and verified remediation. Keep required checks open when tools, inspection or access are unavailable.
+
+Report direct observations only from actual execution and captured results. Distinguish source findings from hypotheses. Denied, cancelled or failed-to-start diagnostics cannot establish the intended result. Check individual commands in batches. Attribute later corroboration to the new check alone. Treat indexes, summaries and previous records as leads. Check current instructions, contracts, source and relevant runtime evidence before relying on them. If they disagree, establish which governs the task and flag unresolved contract conflicts. Recheck affected evidence after edits.
 
 For completed work give a concise evidence report, even when independent grading remains. Skip checkpoint files, templates and validator discovery. Use the [evidence guide](references/evidence.md) only for unresolved evidence questions or continuation.
 
-For unfinished work needing interruption recovery or transfer, preserve revision, paths, decisions, verified and outstanding criteria, failed probes, blockers, budget and next action privately. Consult the [task example](references/task.json) only for format questions. Check once for the separately supplied records.py at its designated path. If unavailable, report the limitation and keep the draft unvalidated without further searches. Require producer validation before handoff, at most two evidence-backed corrections with revalidation and the exact final error if blocked. On resume verify scope and fingerprint and reuse current findings with their limitations.
+For unfinished work needing interruption recovery or transfer, preserve revision, paths, decisions, verified and outstanding criteria, failed probes, blockers, budget and next action privately. Consult the [task example](references/task.json) only for format questions. Check once for the separately supplied records.py at its designated path. If unavailable, report the limitation and keep the draft unvalidated without further searches. Require producer validation before handoff, at most two evidence-backed corrections with revalidation and the exact final error if blocked. Cite source locations and capture open questions and the next discriminating check in the existing fields. Use native compaction or resume when supported. On continuation recheck authority, scope and fingerprint, and carry forward findings with their verification limits.
 
 The parent owns goals and final checks. Keep workers finite. Read [controls](references/controls.md) only for unresolved native goal or scheduling details. Require authorization, frequency, time zone, scope, expiry or cancellation and permitted actions before scheduling.

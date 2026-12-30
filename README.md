@@ -1,4 +1,4 @@
-# Adaptive Lytekit 2.0 · Milestone 1
+# Adaptive Lytekit 2.0 · Milestone 3
 
 Adaptive Lytekit helps a coding agent choose a method, continue interrupted work and show which requirements it verified. It runs as three independent [Agent Skills](https://agentskills.io/specification) for Codex CLI, Claude Code and Google Antigravity CLI (`agy`). The original skill names and root router layout still work. The optional local tools and evaluation use Python 3 standard library only. No server or database setup is needed.
 
@@ -49,6 +49,22 @@ Skip the workflow for trivial or deterministic work. Honor quiet requests and us
 For completed work, report results and limits directly, even if independent grading is pending. Separate observations from source findings and hypotheses. If a command was denied, attribute any later confirmation to the check that actually ran.
 
 Keep real records and trial logs private. Exclude transcripts, credentials, account details and personal paths. Share only with explicit approval. Skip record keeping for trivial work. The [LyteBot weekly brief and report template](docs/lytebot-weekly.md) can review approved evidence and changes since the last review. It permits one proposed experiment or no change. It is a standalone document with no schedule or connection.
+
+### Context and tool selection
+
+For routine work, use native navigation. For uncertain work, start with the current instructions, affected entry point and closest check. Follow a caller or dependency when it can answer an open question. Prefer scoped search and bounded output. Use the tool that can verify the claim and keep any fallback within the original scope. Carry concise source references and verified findings into an unfinished handoff. See the [M3A evaluation](evaluation/milestone-3a.md).
+
+### Full-stack changes
+
+Start with the affected user journey and trace only the contracts that can change its outcome. Open the [full-stack guide](skills/adaptive-agent-orchestrator/references/full-stack.md) when an affected boundary needs more detail. Pick checks for the actual risk, such as a real API round trip, browser interaction, reload or denied write. Report what the check exercised and which browser, service or deployment checks remain open.
+
+### Frontend and visual changes
+
+Keep routine fixes local. When layout, interaction or accessibility needs more guidance, use the [visual engineering guide](skills/adaptive-agent-orchestrator/references/visual-engineering.md) for the affected screen and states. Reuse the design system and an existing browser or design method. Report the render or interaction actually inspected and leave subjective approval and unavailable checks open.
+
+### Infrastructure and security changes
+
+Use the project runbook and read the [infrastructure and security guide](skills/adaptive-agent-orchestrator/references/infrastructure-security.md) only for unresolved consequential work. Keep static checks and simulated effects separate from live observations. Track authorized permissions, secret handling, recovery and causal repair evidence for the affected artifact.
 
 ### Optional local checks
 
@@ -112,7 +128,7 @@ The parent owns continuation and final verification. Give authorized workers a b
 
 ## Install or update
 
-This checkout identifies the local **2.0.0-m2f** candidate. See the [M2 release notes](docs/release-2.0.0-m2.md) for the separate M2 baseline and manual update instructions. [lytekit.json](lytekit.json) lists each package's source directory and SHA-256 for every required file. Use a trusted checkout of the intended revision. With no arguments the inspector verifies source files against the manifest. With directories supplied it compares direct entries to the reviewed manifest without reading the source packages. For example, check the shared and Claude locations separately.
+This checkout identifies the local **2.0.0-m3** candidate. See the [M3 release notes](docs/release-2.0.0-m3.md) for evidence, practical evaluations and manual updates. [lytekit.json](lytekit.json) lists each package's source directory and SHA-256 for every required file. Use a trusted checkout of the intended revision. With no arguments the inspector verifies source files against the manifest. With directories supplied it compares direct entries to the reviewed manifest without reading the source packages. For example, check the shared and Claude locations separately.
 
 ```bash
 python3 tools/inspect_install.py
@@ -203,6 +219,6 @@ Antigravity can [discover skills automatically](https://antigravity.google/docs/
 
 ## Evidence and roadmap
 
-Both December 30 Codex implementations passed the same seven local recovery cases. The upgraded trial checked the starting failure and fingerprint and consumed more tokens. One pair leaves productivity, broader reliability and cross-client gains uncertain. See [validation history](TESTING.md) and [architecture decision](docs/decision-001.md).
+M3B produced two correct notice-cache repairs. The revised policy loaded fewer optional references and returned less tool output, while elapsed time increased. Historical findings, including the unfavorable M2D comparison, remain in [TESTING.md](TESTING.md).
 
-Next, repeat interruption and handoff trials across clients on a harder, less predictable regression. Measure total verified effort and the cost of loading references. Use recurring failure evidence to select the next method for UI quality, integration, migration or infrastructure. Keep policy changes under review.
+Evaluate the new engineering guides during authorized project work with the project's own checks. Start with one user journey or operational change and record verification quality, rework and whole-task effort. See the [practical evaluation options](docs/release-2.0.0-m3.md#practical-evaluation).

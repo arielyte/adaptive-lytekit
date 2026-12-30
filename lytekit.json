@@ -1,11 +1,11 @@
 {
   "product": "Adaptive Lytekit",
-  "version": "2.0.0-m2f",
+  "version": "2.0.0-m3",
   "packages": {
     "adaptive-model-router": {
       "source": ".",
       "files": {
-        "SKILL.md": "d3b4bb0b9449488929e8f98cc56b6a72e6ce93281b6b39207c5b4b06cc355ba9",
+        "SKILL.md": "0d4cb1bd008e7e9ea18e2c89c8130b7423c821ea281f57aac3b580df921283e7",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "references/antigravity.md": "cd158f77c9cb6cea450541b39df13a9f6bdd035b231d1673e6d7559375afafc4",
         "references/experience.md": "82a6c021b567e402153adf1bc05fc0fd027bdff630224eccd91b887740763100",
@@ -15,19 +15,22 @@
     "adaptive-agent-orchestrator": {
       "source": "skills/adaptive-agent-orchestrator",
       "files": {
-        "SKILL.md": "53b1530fda54362dd5fec087a2919d56e422167139fd2fe25827a42bdeb212de",
+        "SKILL.md": "f080668177c870564fa44f31a7b3bbfa04ebca92ad4b28285dfbab7d321afa1b",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "references/delegation.md": "87d8339046120d598243b43b708cd7d0a9c1dc00eeaa7382033c6fc8a11a2719",
-        "references/repair.md": "132583fd4e1315cf3b0f68e7daf628f8617ba674eeda48aaaacf7b9477d0b0d0"
+        "references/repair.md": "132583fd4e1315cf3b0f68e7daf628f8617ba674eeda48aaaacf7b9477d0b0d0",
+        "references/full-stack.md": "6047ec9643ea84390799e2c5202df1ab9fd0c1b2fd26ec1af13115ef07d074cd",
+        "references/visual-engineering.md": "a44f77b39bb15fe5c227ae018f8c4446adc0fde76ac971960e493b4e917ceb32",
+        "references/infrastructure-security.md": "5bcd1f67243477fcd568a6e7f762636eb4eeae9e611d5d01e7674bb856c1bf6a"
       }
     },
     "adaptive-execution-controller": {
       "source": "skills/adaptive-execution-controller",
       "files": {
-        "SKILL.md": "0476de9708c3e03d0770148b020dc456162b5f3036c4de5c76c7ebcd821bf0cc",
+        "SKILL.md": "5450daa89af5f50e38080003b1b155daecf6740da6ebf3c5157ad79e023a26a9",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "references/controls.md": "66d37ca294b50b8217dd95eeda52fb32b5d47a24066a2286e8d69cb042d94148",
-        "references/evidence.md": "0f97df19583811a9c1c305ce45e09aab570bd5ae742afd2cdd487ec68e4702ff",
+        "references/evidence.md": "2d713348bac8318b61721a83fbcf805660fe5c7ba6ea9cc4a056c9e706b1968e",
         "references/task.json": "dcbc792d45245b9146660989db67384fda28cc72d9315856dc33885983789039"
       }
     }
