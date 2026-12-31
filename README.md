@@ -1,12 +1,50 @@
 # Adaptive Lytekit
 
-Adaptive Lytekit is a toolkit of three optional skills for coding agents. It helps you define what a change must prove, choose a focused way to investigate it, and carry verified findings into another session when work is interrupted.
+**A lightweight toolkit for working with AI coding agents.**
 
-Use it for a regression with competing causes, a change across application boundaries, or a handoff that needs clear ownership and acceptance checks. For a straightforward edit or a known command, use your client's normal workflow. Ordinary chat and direct ChatGPT Work are outside Lytekit's activation scope.
+Choose the right model, plan the work, verify the result and pick up where you left off — without adding unnecessary process.
+
+Designed for Codex CLI, Claude Code and Google Antigravity CLI. No server or paid API required by Lytekit itself.
+
+[Download prerelease](https://github.com/arielyte/adaptive-model-router/releases/tag/v2.0.0-m6.1) · [Install guide](docs/install.md) · [Examples](docs/demos.md) · [Evidence](docs/evidence.md)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Your task] --> B[Lytekit]
+    B --> C[Coding agent]
+    C --> D[Verified result]
+```
+
+Lytekit is three optional skills, not a new AI model.
+
+| Skill | What it helps decide |
+| --- | --- |
+| [Orchestrator](skills/adaptive-agent-orchestrator/SKILL.md) | How to approach the task, which tools to use and whether more than one agent is needed. |
+| [Execution Controller](skills/adaptive-execution-controller/SKILL.md) | How to run the work, what to test and when to stop or resume. |
+| [Model Router](SKILL.md) | Which client, model, thinking level and speed fit the task. |
+
+Use the skills individually or together. You choose the configuration and start the agent.
+
+## What using it looks like
+
+For a difficult bug, Lytekit helps the agent make a focused plan and report meaningful progress:
+
+```text
+[✓] Investigate → [>] Repair → [ ] Verify
+Now: Fixing the cause of duplicate records.
+```
+
+Progress View uses the client's existing plan display or short text updates. This is an example, not a live dashboard.
+
+If work is interrupted, resume the original session when possible. A validated private checkpoint is useful when moving to another provider or when session history is missing.
+
+**Use Lytekit for substantial work.** For a small edit or a known terminal command, use the agent's normal workflow. Ordinary chat and direct ChatGPT Work are outside its activation scope.
 
 ## Install or update
 
-Use a reviewed source checkout or the extracted release bundle. The optional installer uses Python 3.10 or later on POSIX. This example previews a Codex install, applies it after you review the destination, and checks the installed copies.
+Download and extract the [portable bundle](https://github.com/arielyte/adaptive-model-router/releases/tag/v2.0.0-m6.1). From its top-level directory, on POSIX with Python 3.10+:
 
 ```bash
 python3 -B tools/install_lytekit.py install codex
@@ -14,36 +52,27 @@ python3 -B tools/install_lytekit.py install codex --apply
 python3 -B tools/install_lytekit.py status codex
 ```
 
-Codex CLI, Claude Code and Google Antigravity CLI use the same standalone packages. The [installation guide](docs/install.md#quick-start) covers client settings, managed updates, rollback and manual ChatGPT uploads where available. Codex and Antigravity share the default personal directory. Existing Linux links and manual copies can be checked with the [read-only inspector](docs/install.md#update-uninstall-or-recover).
+The first command previews changes; the second applies them after review. Existing unmanaged installations are not overwritten.
+
+For Claude Code, Antigravity, manual ChatGPT uploads, updates and recovery, see the [installation guide](docs/install.md). Restart or reload your client and confirm the installed version.
 
 ### Explicit invocation and discovery
 
-In a fresh Codex session, try this request on a real regression or adapt it to your project.
+In a fresh Codex session, try:
 
 ```text
 $adaptive-agent-orchestrator $adaptive-execution-controller $adaptive-model-router
-Investigate the retry regression. Reproduce it first, identify the affected
-contract, and propose a focused repair and checks. Keep the current client and model.
+Investigate this regression and verify a focused repair.
 ```
 
-Claude Code and Antigravity CLI use slash skill names. Configure Claude's user-only overrides before installing. Antigravity can discover skills automatically, so explicit use there is a policy instruction. The [compatibility summary](docs/evidence.md#client-compatibility) shows what has been tested.
+Other clients use their own activation controls. See [client instructions](docs/install.md#quick-start) and [tested compatibility](docs/evidence.md#client-compatibility).
 
-## How the skills work together
+## What is proven?
 
-| Skill | Responsibility |
-| --- | --- |
-| [Adaptive Agent Orchestrator](skills/adaptive-agent-orchestrator/SKILL.md) | Choose the owner, scope and engineering method. Keep routine work simple. |
-| [Adaptive Execution Controller](skills/adaptive-execution-controller/SKILL.md) | Choose verification depth, execution mode and stopping conditions. Own continuation evidence. |
-| [Adaptive Model Router](SKILL.md) | Keep your approved client and settings, or help select a configuration if the choice is open. |
+The M6.1 release reports 49 passing deterministic tests. Cross-provider recovery has succeeded on a controlled task, but comparisons with ordinary Codex have shown mixed efficiency. Native resume outperformed checkpoint-assisted recovery with intact history; M6.1 now prefers native resume. The correction has not yet been measured in an inference run.
 
-Use one skill on its own or combine them in one handoff. A Control Room can prepare that handoff for a coding CLI. You approve the configuration and start the work. During substantial work, **Progress View** gives one short milestone plan and updates at meaningful transitions. Use the host's display where available or plain text in a terminal.
+Lytekit is an experimental prerelease, not a guarantee of faster coding or lower subscription usage.
 
-Verification should establish the behavior the change promises. For consequential regressions, check that the test catches the original fault or a known bad variant. For unfinished work, prefer native resume when the original session and workspace retain the needed context. Use a validated private checkpoint for cross-provider transfer, unavailable history, explicit portability or another material recovery gap. The [engineering workflows](docs/workflows.md) cover verification, goal limits, checkpoint tools and optional engineering guides.
+[Engineering workflows](docs/workflows.md) · [Runnable demos](docs/demos.md) · [Full evidence and limits](docs/evidence.md) · [Testing history](TESTING.md) · [Release notes](docs/release-2.0.0-m6.1.md)
 
-## Try it and review the evidence
-
-- [Local demonstrations](docs/demos.md) cover a misleading green suite, recovery through a checkpoint, Progress View and a safe update. The runnable examples use disposable data and no model calls.
-- [Evidence and limits](docs/evidence.md) separates reported trial outcomes from deterministic checks. In the [first M6 comparison](evaluation/milestone-7-results.md), both arms passed 15/15. M6 used fewer total tokens and more uncached input. Neither met the predefined efficiency threshold. An earlier Lytekit release took longer than ordinary Codex on a different task. The [full validation history](TESTING.md) records the detail.
-- [Release notes](docs/release-2.0.0-m6.1.md) describe the 2.0.0-m6.1 prerelease candidate. [Contribution guidance](CONTRIBUTING.md) explains how to share reproducible findings. Use the [security policy](SECURITY.md) for sensitive reports.
-
-Adaptive Lytekit is distributed under the [MIT License](LICENSE).
+[MIT License](LICENSE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
