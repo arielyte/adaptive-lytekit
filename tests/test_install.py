@@ -31,7 +31,8 @@ class Distribution(unittest.TestCase):
         self.assertEqual(len(audit.PACKAGES), 3)
         for name, package in audit.PACKAGES.items():
             base = audit.ROOT / package["source"]
-            files = {"SKILL.md", "agents/openai.yaml"}
+            files = {"SKILL.md", "agents/openai.yaml", "LICENSE"}
+            self.assertEqual((base / "LICENSE").read_bytes(), (audit.ROOT / "LICENSE").read_bytes())
             files.update(str(f.relative_to(base)) for f in (base / "references").rglob("*") if f.is_file())
             self.assertEqual(files, set(package["files"]))
             self.assertEqual(audit.compare(base, package["files"]), [])

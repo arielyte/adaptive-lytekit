@@ -10,7 +10,7 @@ Only claim observed results for checks that actually ran. Label source deduction
 4. **Choose the repair.** Name the invariant and the operation violating it. Choose the smallest change that restores the invariant across retries and existing data. Stop at a required schema or compatibility decision. Keep the original check under separate ownership when its author could relax it to fit the fix.
 5. **Prove sensitivity.** Run the same check on the broken and repaired revisions. For important claims inject one plausible fault into a disposable copy. Require rejection for the intended reason. If the check passes both, inspect its inputs, assertions and discovery. An unrelated exception supplies no evidence about sensitivity.
 6. **Verify the neighborhood.** Rerun the original trigger from clean state, a normal case, a boundary case, a repeated operation and the affected regression suite. Invalidate affected results after edits. Escalate to independent review for a disputed oracle, destructive change or costly silent failure.
-7. **Return evidence.** Map criteria to observed results, paths, snapshot and environment. Include the negative control, residual risks and any outstanding decision. If progress stalls, checkpoint the last distinguishing observation and next useful probe.
+7. **Return evidence.** Map criteria to observed results, paths, snapshot and environment. Include the negative control, residual risks and any outstanding decision. If progress stalls, report the last distinguishing observation and next useful probe. Preserve the native session when it can carry the work.
 
 | Signal | Likely category and next discriminator |
 | --- | --- |

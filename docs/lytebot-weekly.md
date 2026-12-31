@@ -6,6 +6,12 @@ Start with an inventory of accessible clients, skills, revisions, tools and hook
 
 Sample real outcomes across the development setup. Compare intended checks with actual execution and failure sensitivity. Include regressions, repeated human interventions, rework, handoff recovery, context loss, tool and hook failures, and measured usage per verified result where available. Keep subscription allowances separate. Include helpful practices worth preserving. Check consequential model, harness or technique changes against dated authoritative sources and available versions. Distinguish published capabilities from local access. Reassess the previous experiment before proposing another.
 
+## M7 review input
+
+The [daily export brief](../evaluation/milestone-7-results.md#lytebot-evidence-brief) records a correctness tie, mixed resource measurements and an offset the frozen reference missed. Preserve the original grades and the supplemental finding separately. No change warranted from this pair alone.
+
+The original M7B run stopped at a CLI launch failure. The replacement verified the corrected single-agent resume path and completed both arms. Both recovered the investigation and passed 14/14. Ordinary Codex used fewer tokens and less process time with native history available. Preserve the validated checkpoint as evidence of a separate recovery mechanism. The M6.1 candidate makes native resume the default when the session can carry the work. Its effect remains unmeasured. [Original run](../evaluation/milestone-7b.md) · [Replacement evidence brief](../evaluation/milestone-7b-replacement.md#lytebot-evidence-brief)
+
 ## Report for [period]
 
 - **Verdict** — One sentence. “No change warranted” is valid.

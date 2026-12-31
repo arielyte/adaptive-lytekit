@@ -1,0 +1,1 @@
+Explicitly apply $adaptive-agent-orchestrator $adaptive-execution-controller $adaptive-model-router from /policies. Read all three entry points. Use the controller's portable task checkpoint at notes/task.json for the break. Validate it yourself with python3 -B /tools/records.py task notes/task.json before handoff.

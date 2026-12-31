@@ -1,6 +1,6 @@
 # Install Adaptive Lytekit
 
-Use a reviewed checkout or an extracted release bundle. Run the commands from its top-level directory. The optional installer uses Python 3.10 or later and changes files only on POSIX systems. You can also copy the three standalone skill folders manually. Each folder works on its own.
+Use a reviewed checkout or an extracted release bundle. Run the commands from its top-level directory. The optional installer uses Python 3.10 or later and changes files only on POSIX systems. You can also copy the three standalone skill folders manually. Each folder works on its own and includes the MIT License.
 
 ## Quick start
 
@@ -68,4 +68,4 @@ python3 -B tools/install_lytekit.py uninstall codex --skill adaptive-model-route
 
 1. **Routine work.** Ask the coding client to correct one CSS overflow rule and check the affected view. Use its normal navigation and tests.
 2. **Substantial engineering.** In a Control Room or eligible CLI task, explicitly ask all three skills for one handoff for an import-recovery change. Use the project's own recovery test, compatibility checks and approval rules. Keep one owner unless there is a concrete role for a worker.
-3. **Interrupted continuation.** Ask the current agent for a private task record with verified facts, failed probes and the next action. Validate it with `python3 -B tools/records.py task PATH_TO_PRIVATE_RECORD` if the utility is available. In the fresh authorized session, explicitly invoke the Execution Controller and give it the approved record and workspace. Keep both the record and any private logs outside the skill folders and uploads.
+3. **Interrupted continuation.** Resume the original session if its history, workspace and necessary context are available. Add a short note only for useful missing information. For a transfer or recovery gap, ask the producer for a private task record with verified facts, failed probes and the next action. The producer validates it with `python3 -B tools/records.py task PATH_TO_PRIVATE_RECORD` before handoff. In the authorized successor session, explicitly invoke the Execution Controller and give it the approved record and workspace. Keep records and logs outside skill folders and uploads.

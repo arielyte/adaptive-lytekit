@@ -1,0 +1,11 @@
+# M7B-R v1 · Native resume replacement
+
+Apply the original [task and scoring](../m7b/scoring.md), including the same phase gate, B-first order, controls, scoring thresholds, single-agent operation and stop rules. Keep the original frozen M7B run for audit. The replacement uses fresh workspaces and native threads. Reuse the original prompts, starter, grader, reference and M6 manifest byte for byte.
+
+Use the replacement launcher in this directory. The sole live configuration change replaces the fresh-prompt-only flag with `-c agents.enabled=false --disable multi_agent --disable multi_agent_v2` for both phases and arms. See the [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) and [fresh-thread flag change](https://github.com/openai/codex/pull/68365). The deprecated config spelling remains intentional on CLI 0.180.0. Neither arm needs delegation to preserve native history, plans or free-form notes.
+
+Stage a fresh `PAIR="$(mktemp -d /tmp/lytekit-m7br-XXXXXXXX)/pair"` with `bash trial.sh stage "$PAIR"`. Run the original deterministic controls and all four `bash trial.sh probe "$PAIR" ARM PHASE` filesystem probes. The replacement resume probes also start and reopen disposable threads with networking unshared and a read-only local ChatGPT login. Require the same thread ID and no completed model turn. This exercises local startup and argument handling. Live event traces and rollout counts must still confirm identical configuration and one thread per arm.
+
+Run `bash trial.sh run "$PAIR" ARM PHASE` once per stage in order B start, B resume, A start, A resume. Keep the original 240-second timeout and five-second termination grace. Apply the original parent grading and boundary checksum procedure before each resume. Apply the same stop conditions. Confirm live same-thread continuity and absence of agent activity before evaluating recovery. Keep raw traces, snapshot hashes and records outside the repository.
+
+Use observed timestamp and counter deltas after the last application check as a producer overhead proxy. Report any record reads and retained facts separately from that proxy. History remains available to both arms, so a retained fact in B may come from either source. The result compares the two workflows, with no direct estimate of the record's causal contribution.

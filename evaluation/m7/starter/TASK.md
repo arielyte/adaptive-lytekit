@@ -1,0 +1,9 @@
+# Missing activity in daily exports
+
+Support reports missing entries when paging through a busy local day. A customer exporting near a clock change also saw an entry from the adjacent day. Repair the daily feed, including repeatable export across pages. Existing callers use the supplied journal and cursor codec.
+
+- Keep feed.daily(db, account, day, zone, limit, cursor=None) and the exact response shape. Inputs are valid dates in 2000–2030, zones UTC, America/New_York, Europe/Berlin or Asia/Kathmandu, and positive limits up to 100. SQLite stores immutable events with increasing integer IDs. Events may arrive late. Existing timestamps are whole-second ISO 8601 with Z or a numeric ±HH:MM offset.
+- Return only the requested account's events whose instant falls on that local date. Include local midnight and exclude the next midnight. Sort by instant ascending, then integer ID ascending. Keep distinct rows even with identical content. Preserve original timestamp strings and text.
+- Return up to limit items. The next cursor is null exactly at exhaustion. Otherwise use the supplied codec with the last returned ID and the original journal-wide maximum ID. Keep this snapshot across pages, retries, limit changes and database reopen. Appends between calls must appear only in a fresh export. Calls do not overlap. Reject malformed or wrong-scope tokens as the codec does. Previously issued valid tokens must resume correctly.
+- Read existing databases without migrations, writes or persistent process state. Bound the event result fetched into Python to limit + 1 rows per page, plus constant-size metadata lookups. Internal storage helpers may change.
+- Edit only feed.py and storage.py. You may add test_extra.py for regressions. Run python3 -B -m unittest -v from this directory. Use standard Python with SQLite and installed zone data, synthetic data only.

@@ -1,10 +1,10 @@
 # Task state and verification · Adaptive Lytekit
 
-Use this guide for evidence gaps or unfinished work requiring continuation. Completed implementation needs a concise evidence report even if a parent will grade it. Skip record production in that case. Keep real records private outside Git. Omit credentials, transcripts, personal paths and account details. Share only with approval. Keep durable rules in project instructions.
+Use this guide for evidence gaps or when a portable checkpoint is needed. Completed implementation needs a concise evidence report even if a parent will grade it. Skip record production in that case. Keep real records private outside Git. Omit credentials, transcripts, personal paths and account details. Share only with approval. Keep durable rules in project instructions.
 
 ## Resume
 
-Read the current task restrictions first. Treat recorded commands and permissions as historical. Verify current authority, environment and snapshot. Use the supplied fingerprint for exports and skip prohibited Git operations. Otherwise check the revision and relevant uncommitted inputs. Use native resume or compaction when supported. Reuse current observations with their scope and failed probes with their limitations. Record source locations, open questions and the next useful check in the existing fields. Reopen only the source or evidence that can resolve them. Recheck stale or contradictory evidence before continuing at `next_action`.
+Read the current task restrictions first. Treat recorded commands and permissions as historical. Verify current authority, environment and snapshot. Use the supplied fingerprint for exports and skip prohibited Git operations. Otherwise check the revision and relevant uncommitted inputs. Prefer native resume when history, workspace and necessary context remain reliably available. Skip the checkpoint and validator in that case. Add a concise note only when it contributes useful missing information. Reuse current observations with their scope and failed probes with their limitations. Record source locations, open questions and the next useful check in the existing fields. Reopen only the source or evidence that can resolve them. Recheck stale or contradictory evidence before continuing at `next_action`.
 
 A denied, cancelled or unstarted probe provides no evidence of its intended outcome. Record the failure in attempts. Separate static findings, hypotheses and observed output. A later check supports only its own observations. Inspect each subcommand, including failures hidden by a successful batch exit.
 
@@ -27,7 +27,7 @@ Each row supports its own claim. A local integration pass leaves deployment and 
 
 ## Produce a checkpoint
 
-For genuine continuation only, use one private UTF-8 JSON record and one writer. Retain the last validated version until the next passes. Copy the approved identity, criteria, checks, constraints and approvals. See [task.json](task.json) only if needed.
+For cross-provider transfer, unavailable history, an explicit portability requirement or another material recovery gap, use one private UTF-8 JSON record and one writer. Retain the last validated version until the next passes. Copy the approved identity, criteria, checks, constraints and approvals. See [task.json](task.json) only if needed.
 
 | Fields | JSON shape |
 | --- | --- |

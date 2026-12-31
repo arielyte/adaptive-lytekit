@@ -448,3 +448,55 @@ The 2.0.0-m5 source manifest and all 17 skill files verified. All three standalo
 Codex CLI 0.180.0 returned all three enabled user skills once through `skills/list` with `forceReload` in an isolated disposable home with the network disabled. The local app server exited 0. This exercised native discovery without a prompt or model turn. Claude Code 2.1.330 and Antigravity CLI 1.6.6 were checked for installed versions. Claude Code live validation remains deferred due to unavailable account access. Antigravity native discovery, actual skill invocation and ChatGPT uploads were not exercised. No live install or settings changed.
 
 See the [M5 release notes](docs/release-2.0.0-m5.md) for a sanitized M4 adoption observation and the [installation guide](docs/install.md) for reproducible lifecycle commands.
+
+## M6 · Public adoption candidate
+
+Starting baseline `3207460`. All 45 deterministic tests passed, including the 12 installer lifecycle cases. All three runnable blocks in the [demo guide](docs/demos.md) completed. The preview reference passed 20/20. Its partial repair passed all three public checks and failed protected cases 11 and 12 for 18/20. The CSV demo validated the saved 4/7 checkpoint and verified a 7/7 result after the reference repair. The lifecycle demo installed the archived M5 packages in a disposable root, previewed and applied the M6 update, and inspected all three current copies.
+
+The proposed `v2.0.0-m6` prerelease assets passed four outer checksum checks and 27 extracted bundle checksum checks. Reopening the portable archive in a clean directory confirmed the three standalone exports, individual ZIP contents, skill validators, disposable installation, and synthetic checkpoint validator. Local documentation links and retained historical release anchors were checked. The source and proposed downloadable contents underwent a targeted privacy review of the file set and ZIP entries. Proposed publication still requires license and destination review, including review of any history that would become newly visible.
+
+The [evidence summary](docs/evidence.md) preserves earlier results and compatibility limits. No model session, client activation, live installation or publication ran for M6.
+
+## M7 · First pair prepared, inference pending
+
+The [experiment protocol](evaluation/milestone-7.md) and [scoring](evaluation/m7/scoring.md) were fixed before inference. The task is a held-out paginated activity export. Both prospective workspaces had identical five-file starter hashes. Both offline Bubblewrap and Codex 0.180.0 sandbox probes ran the public suite, confirmed protected files were read-only and denied the synthetic credential marker. A exposed zero Lytekit entry points and B exposed all three. The 17 staged files matched the preserved M6 bundle byte-for-byte. The local ChatGPT login was detected. Effective backend settings remain unconfirmed.
+
+The three public tests passed on all five deterministic variants. The independent suite accepted 6/15 on the starter and 15/15 on the reference. The fixed-duration day, timestamp-only continuation and refreshed snapshot controls each passed 13/15 and failed the intended two cases. An early oracle bug reused a database across two scenarios and assigned the wrong expected IDs. Separate databases corrected that before the freeze. The existing 45 tests, manifest and all three staged skill validators passed. The [frozen inputs](evaluation/m7/frozen.sha256) list has SHA-256 `dc1a13fac07e02a4da7dc297762554c9ba63f9ded1e2ba00fcb1d4421e69c5bd`.
+
+These are fixture and isolation checks. Neither arm has run. The [historical comparison summary](docs/evidence.md) distinguishes each baseline and task. No result establishes an M6 advantage over native Codex.
+
+### M7 · Completed first pair
+
+[Results, scoring, replay limits and LyteBot brief](evaluation/milestone-7-results.md). A ran once with ordinary Codex and B ran once with the three explicitly supplied M6 skills. Both sessions recorded the approved Sol Medium configuration and default service tier, exited 0, passed 3/3 public, 4/4 submitted and 15/15 protected cases, and scored 6/6 for verification. Both detected all three injected faults through eligible logged checks. A's expanded final ordering test also exposed an incidental reference error. B's submitted suite passed the reference and rejected each mutant. Neither arm needed a correction following failed post-repair verification or human steering.
+
+A took 133.691 seconds with 175,647 total tokens and 12,073 uncached input. B took 127.134 seconds with 161,471 total tokens and 17,326 uncached input. B used 8.07% fewer total tokens and took 4.90% less time while uncached input rose 43.51%. Neither met the 10% dual threshold. Order, caching and one task limit interpretation.
+
+After frozen grading, a supplemental +23:59 case passed on both candidates and reproduced a missing event on the original reference, including after reopening between pages. The supplemental finding leaves primary scores intact. All 16 frozen inputs, both original candidates, events, sessions and private review hashes verified. The control results reproduced, the 45 existing tests passed, the package manifest matched and the experimental process trees exited. The original protocol remains frozen.
+
+### M7B · Continuity pair stopped at resume
+
+[Protocol, controls and incomplete result](evaluation/milestone-7b.md). The 19-entry [freeze](evaluation/m7b/frozen.sha256) hashed to `0c0bf632f25828019c2625852147c26480b3aa4c29c5492cd13a3e6612779b7a`. All 45 existing tests, source inspection, three standalone validators and four offline sandbox probes passed. The 17 staged policy files matched the M6 release ZIPs. The workspaces matched. The raw adapter failed the boundary, the adapter-only control passed 6/14, the reference 14/14 and four faults 13/14, 13/14, 12/14 and 8/14 despite passing public tests.
+
+B went first. Its producer ran once, used 175,785 tokens in 92.627 seconds and independently produced a valid checkpoint. Parent review confirmed the 4/4 boundary, the expected unresolved incident and all four recorded outputs and exit codes. Codex CLI 0.180.0 rejected the frozen fresh-prompt-only `--no-subagents` flag on resume before producing any events. The original thread and checkpoint were unchanged. The partial snapshot passed 6/14 full checks. The stop rule barred a retry and Arm A. No native recovery, final verification or comparative advantage was demonstrated. The experimental processes exited.
+
+### M7B-R · Completed replacement pair
+
+[Replacement results](evaluation/milestone-7b-replacement.md) and [frozen protocol](evaluation/m7b-r/protocol.md). The resume-compatible agent config passed both offline thread-open checks, then both live resumes on Codex CLI 0.180.0. Four isolation probes, 45 repository tests and three standalone validators passed. Both candidates passed 4/4 at the break and 14/14 at final grading. Each submitted suite passed 5/5 on the reference and rejected all four fault variants. Original M7B evidence and the 162 replacement evidence hashes verified.
+
+Both arms recovered all five scored facts. B produced, validated and consumed an 8,263-byte checkpoint. A used native history without a notes file. A recorded 170,387 total tokens and 108.179 seconds versus 367,307 tokens and 154.774 seconds for B. Ordinary Codex met the frozen efficiency threshold. The pair showed no incremental continuity benefit from the checkpoint with native history intact. All trial processes exited.
+
+### M6.1 · Native-first continuity
+
+All 49 deterministic tests passed, including four new static policy scenarios for native resume with reliable history, unavailable history, cross-provider transfer and explicit portability. Existing checkpoint validation, stale evidence and recovery tests passed. Static checks cover the written policy and artifact behavior. The corrected policy has no measured model behavior or efficiency result.
+
+The source manifest, 17 skill files, three standalone validators, four outer checksums and 27 extracted bundle checksums passed. A dry run left the disposable M6 installation current. Applying the update from the extracted bundle moved all three managed skills to M6.1. Both synthetic record examples validated. Package allowlists and a targeted content scan covered the staged files and standalone ZIPs.
+
+The M6 release assets and original and replacement M7B private hashes verified. The historical M7, M7B and M7B-R freezes verified using the M6 source manifest reconstructed from the retained M6 bundle. In that source manifest, the router's source is `.` rather than the bundle's `skills/adaptive-model-router`. The live repository manifest now describes M6.1. Keep evaluating the historical freezes against the original M6 inputs.
+
+### M6.1 · MIT prerelease verification
+
+The final `v2.0.0-m6.1` candidate carries the approved notice “Copyright (c) 2026 Adaptive Lytekit contributors”. The portable bundle and three standalone skills include the complete MIT license. The 17 previously packaged skill files match the prior M6.1 candidate byte for byte. The manifest now covers 20 skill files, including the three licenses.
+
+All 49 deterministic tests and three standalone skill validators passed. All four outer and 31 portable payload checksums matched. Installing from the reopened bundle into a disposable discovery root produced three current packages with byte-identical licenses. Both shipped synthetic records validated. A targeted credential and private-record scan of the proposed source tree and every ZIP entry, including nested uploads, had no findings. Git history was outside that scan.
+
+The M6 and earlier M6.1 asset checksums, historical M7/M7B/M7B-R freezes and private evidence hashes verified. This release preparation adds distribution evidence only.
