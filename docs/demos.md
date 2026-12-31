@@ -1,6 +1,6 @@
 # Try Lytekit with local fixtures
 
-Run the shell blocks from the source checkout. They run Python and Git locally with disposable data and managed skill roots. They use shipped fixtures and reference repairs. No prompt submission is required.
+Run the shell blocks from the source checkout. They run Python and Git locally with disposable data and managed skill roots. They use shipped fixtures and reference repairs. These demos test utility and fixture behavior. Live agent performance requires separate evidence.
 
 ## Substantial task with selective execution
 
@@ -81,7 +81,7 @@ The resumed fixture passes **7/7**. In a real handoff, the successor checks the 
 
 ## Preview, inspect and safely update
 
-**Deterministic.** From a checkout with the M5 baseline commit, install its managed packages into a disposable skill root. Preview the M6 update, apply it to that root, then check the new version.
+**Deterministic.** From a checkout with the M5 baseline commit, install its managed packages into a disposable skill root. Preview the M6.2 update, apply it to that root, then check the new version.
 
 ```bash
 (
@@ -98,4 +98,4 @@ The resumed fixture passes **7/7**. In a real handoff, the successor checks the 
 )
 ```
 
-The final status reports three current 2.0.0-m6.1 copies. The earlier revision is saved beside the discovery root. For recovery commands and preserving manual installs, see the [installation guide](install.md#update-uninstall-or-recover).
+The final status reports three current 2.0.0-m6.2 copies. The earlier revision is saved beside the discovery root. For recovery commands and preserving manual installs, see the [installation guide](install.md#update-uninstall-or-recover).

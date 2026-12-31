@@ -1,27 +1,20 @@
 # Engineering workflows
 
-## From Control Room to CLI
+## Planning and implementation
 
-A Control Room prepares a substantial handoff for an external coding CLI. Ordinary chat and direct ChatGPT Work stay outside all three policies, including implementation, file edits, GitHub operations and asset uploads. You control Work's model and execution. In a coding CLI, explicitly request the skills you want.
+A Control Room is a planning conversation. It requires no separate application or service. Ordinary chat and direct ChatGPT Work implementation, edits, GitHub operations and uploads stay outside Lytekit. You control Work settings.
+
+1. **Routine work.** Use the coding agent directly for a known edit or command and run the closest relevant check.
+2. **Substantial planning.** Pick the skills that address open questions. The orchestrator recommends ownership and agent count, the router selects client, model, thinking level and speed, and the controller sets mode, verification depth and stops. Share context once. Keep approved decisions. Give one self-contained implementation prompt with scope, acceptance checks, required settings, permissions and blockers. Omit automatic skill prefixes. The [README example](../README.md#explicit-invocation-and-discovery) shows the two prompts.
+3. **Consequential execution or cross-provider recovery.** Explicitly invoke a specialist only for an unresolved need. For example, ask the controller to protect a rollback check or verify a portable record before continuing. Use native tools for the rest. Read task restrictions before discovery, including restrictions on Git.
 
 ```mermaid
-flowchart TD
-    A{"What did the user request?"} -->|Chat or direct Work| B["Stay outside the toolkit"]
-    A -->|Mechanical operation| C["Give the command and check"]
-    A -->|Substantial handoff or explicit CLI use| D["Agree on outcome and acceptance checks"]
-    D --> E["Orchestrator selects owner and method"]
-    E --> F["Controller defines checks, mode and stops"]
-    F --> G["Router checks access, relevant experience and model fit"]
-    G --> H["Reconcile once if access or limits change the plan"]
-    H --> I["One handoff with prompt and verification"]
-    I --> J["Parent checks evidence against the tested revision"]
-    J -->|Interrupted| K{"Can native resume carry the work?"}
-    K -->|Yes| N["Resume the original session"]
-    K -->|Recovery gap or portability required| P["Validate a private portable checkpoint"]
-    J -->|Verified| L["Report results and preserve useful lessons"]
+flowchart LR
+    A[Interrupted work] -->|History and context intact| B[Native resume]
+    A -->|Transfer or recovery gap| C[Validated checkpoint]
+    B --> D[Verify state and continue]
+    C --> D
 ```
-
-In a coding CLI, reuse the approved plan, configuration and checks. Read the task restrictions before discovery and skip Git on exports. Reopen decisions only when material constraints change. Skip missing skills, share context and check availability once. Name a client to keep the work there, or leave it open to compare all three. You choose settings and start the work. A handoff includes the primary configuration, any justified workers, one prompt, acceptance checks, stop rules and approval boundaries.
 
 ### Lytekit Progress View
 
@@ -71,7 +64,7 @@ python3 tools/records.py verify RESULT.json --plan ORIGINAL.json --revision REVI
 python3 tools/records.py recall PRIVATE_DIRECTORY recovery
 ```
 
-A valid checkpoint can include failures. Verification requires all planned evidence to be present, executed, successful and current. Supply the original plan to detect changes to the approved matrix. The helper checks structure, counts, signals and provenance. Review the raw evidence separately. The helper cannot tell whether an agent invented output or selected a weak check. Recall reads up to three recent matching records named `category-YYYYMMDD-short-id.json`.
+A valid checkpoint can include failures. Verification requires all planned evidence to be present, executed, successful and current. Supply the original plan to detect changes to the approved matrix. The helper checks structure, counts, signals and required provenance fields. Review the raw evidence separately. The helper cannot tell whether an agent invented output or selected a weak check. Recall reads up to three recent matching records named `category-YYYYMMDD-short-id.json`.
 
 ### Choose the mode
 

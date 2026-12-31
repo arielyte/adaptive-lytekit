@@ -500,3 +500,11 @@ The final `v2.0.0-m6.1` candidate carries the approved notice “Copyright (c) 2
 All 49 deterministic tests and three standalone skill validators passed. All four outer and 31 portable payload checksums matched. Installing from the reopened bundle into a disposable discovery root produced three current packages with byte-identical licenses. Both shipped synthetic records validated. A targeted credential and private-record scan of the proposed source tree and every ZIP entry, including nested uploads, had no findings. Git history was outside that scan.
 
 The M6 and earlier M6.1 asset checksums, historical M7/M7B/M7B-R freezes and private evidence hashes verified. This release preparation adds distribution evidence only.
+
+### M6.2 · Selective activation and planning
+
+The [M6.2 candidate](docs/release-2.0.0-m6.2.md) passed 55 deterministic tests, including the previous 49. Six new static checks cover approved routing, a self-contained planning handoff, routine native implementation, consequential verification, standalone activation and shared Progress View. The existing four continuity checks cover intact history, lost history, transfers and explicit portability. An initial wording regression in the M2E guidance check was corrected in the skills. The original test passed on rerun.
+
+Counting whitespace-delimited words and UTF-8 bytes with frontmatter included, the router went from 1,002 words and 7,329 bytes to 678 and 5,255. The orchestrator went from 942 and 6,720 to 624 and 4,594. The controller went from 1,399 and 9,773 to 971 and 7,114. Combined size changed from 3,343 words and 23,822 bytes to 2,273 and 16,963. No new live model trial measured behavior, tokens or elapsed time.
+
+All 20 packaged files matched the manifest. The three standalone validators, four archive checksums, 31 extracted checksums, both example records and local documentation link checks passed. A targeted scan of extracted payloads found no matching credentials or personal paths. M6.1 asset checksums and the M7, M7B and M7B-R freezes verified using their historical inputs. See [evidence and client limitations](docs/evidence.md).

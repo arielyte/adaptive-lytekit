@@ -6,6 +6,8 @@
 
 M6.1 uses native resume when the original session can carry the work. The correction draws on the M7B-R result below. Its effect on agent behavior and resource use has not been measured. [M6.1 release notes](release-2.0.0-m6.1.md)
 
+M6.2 makes skill use selective in planning and defaults to native implementation. Instruction sizes measure file structure. Behavioral effects, token use and savings remain unmeasured. [M6.2 candidate](release-2.0.0-m6.2.md)
+
 ## Observed engineering trials
 
 | Trial | Observed result | Scope |

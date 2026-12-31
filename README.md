@@ -6,18 +6,25 @@ Choose the right model, plan the work, verify the result and pick up where you l
 
 Designed for Codex CLI, Claude Code and Google Antigravity CLI. No server or paid API required by Lytekit itself.
 
-[Download prerelease](https://github.com/arielyte/adaptive-model-router/releases/tag/v2.0.0-m6.1) · [Install guide](docs/install.md) · [Examples](docs/demos.md) · [Evidence](docs/evidence.md)
+[Download prerelease](https://github.com/arielyte/adaptive-lytekit/releases) · [Install guide](docs/install.md) · [Examples](docs/demos.md) · [Evidence](docs/evidence.md)
 
-## How it works
+## When to use it
+
+A **Control Room** is simply a planning conversation. Use the skills that help with open decisions. The coding agent can work from the resulting prompt alone.
+
+| Situation | What to do |
+| --- | --- |
+| Routine work | Ask your coding agent directly to fix the CSS overflow and check the affected view. |
+| Substantial planning | Choose settings, ownership, verification and limits with relevant skills. Send one self-contained prompt to the coding client. |
+| Consequential work or cross-provider recovery | Request the specific capability you need, such as the Execution Controller for rollback checks or a validated private handoff. |
 
 ```mermaid
 flowchart LR
-    A[Your task] --> B[Lytekit]
-    B --> C[Coding agent]
-    C --> D[Verified result]
+    T[Task] -->|Routine| C[Coding agent]
+    T -->|Open decisions| P[Planning conversation]
+    P -->|One focused prompt| C
+    C --> V[Checks and evidence]
 ```
-
-Lytekit is three optional skills, not a new AI model.
 
 | Skill | What it helps decide |
 | --- | --- |
@@ -44,7 +51,7 @@ If work is interrupted, resume the original session when possible. A validated p
 
 ## Install or update
 
-Download and extract the [portable bundle](https://github.com/arielyte/adaptive-model-router/releases/tag/v2.0.0-m6.1). From its top-level directory, on POSIX with Python 3.10+:
+Download and extract the [portable bundle](https://github.com/arielyte/adaptive-lytekit/releases). From its top-level directory, on POSIX with Python 3.10+:
 
 ```bash
 python3 -B tools/install_lytekit.py install codex
@@ -58,21 +65,33 @@ For Claude Code, Antigravity, manual ChatGPT uploads, updates and recovery, see 
 
 ### Explicit invocation and discovery
 
-In a fresh Codex session, try:
+For planning in Codex, request only the skill you need.
 
 ```text
-$adaptive-agent-orchestrator $adaptive-execution-controller $adaptive-model-router
-Investigate this regression and verify a focused repair.
+$adaptive-execution-controller
+Plan verification and stop conditions for a crash-recovery repair.
+Keep my current client and settings. Give me a single implementation prompt.
+```
+
+The coding agent can then work from a prompt like this.
+
+```text
+Repair duplicate CSV imports after restart in importer.py. Preserve order,
+legitimate duplicates and CLI behavior. Use one agent in normal mode.
+Reproduce an interrupted import with disposable data. Verify restart,
+completed-job retry and uninterrupted import against the same expected rows.
+Keep existing tests intact. Stop on missing access or scope changes.
+Report changed paths, results and unknowns. Do not publish or deploy.
 ```
 
 Other clients use their own activation controls. See [client instructions](docs/install.md#quick-start) and [tested compatibility](docs/evidence.md#client-compatibility).
 
-## What is proven?
+## Evidence and limits
 
-The M6.1 release reports 49 passing deterministic tests. Cross-provider recovery has succeeded on a controlled task, but comparisons with ordinary Codex have shown mixed efficiency. Native resume outperformed checkpoint-assisted recovery with intact history; M6.1 now prefers native resume. The correction has not yet been measured in an inference run.
+M7 tied on protected correctness. In M7B-R both workflows recovered all five scored facts, and ordinary Codex used 53.6% fewer total tokens and finished 30.1% faster. Each comparison covered one task. The effects of M6.1 native-first recovery and M6.2 selective activation on agent performance remain unmeasured.
 
-Lytekit is an experimental prerelease, not a guarantee of faster coding or lower subscription usage.
+The deterministic demos exercise local utilities and fixtures. Record validation checks structure and required provenance. Verify reported results independently against the actual source and output. The portable bundle and checkout supply `tools/records.py`. Standalone skill uploads omit it.
 
-[Engineering workflows](docs/workflows.md) · [Runnable demos](docs/demos.md) · [Full evidence and limits](docs/evidence.md) · [Testing history](TESTING.md) · [Release notes](docs/release-2.0.0-m6.1.md)
+[Engineering workflows](docs/workflows.md) · [Runnable demos](docs/demos.md) · [Full evidence and limits](docs/evidence.md) · [Testing history](TESTING.md) · [Release notes](docs/release-2.0.0-m6.2.md)
 
 [MIT License](LICENSE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
